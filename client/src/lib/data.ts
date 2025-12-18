@@ -164,3 +164,14 @@ export const benefitsData: BenefitData[] = [
 
 export const heroImage = forest;
 export const cabinImages = { cabin1, cabin2, cabin3, interior1, interior2 };
+
+export const galleryImages = [
+  { url: cabin1, alt: "Уютный домик в лесу" },
+  { url: interior1, alt: "Интерьер гостиной" },
+  { url: hotTub1, alt: "Банный чан" },
+  { url: cabin2, alt: "Дом с террасой" },
+  { url: forest, alt: "Лесная атмосфера" },
+  { url: interior2, alt: "Спальня" },
+  { url: cabin3, alt: "Вид на домик" },
+  { url: hotTub2, alt: "СПА под открытым небом" },
+];

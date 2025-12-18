@@ -36,11 +36,11 @@ export function Footer() {
             <ul className="space-y-2.5">
               <li>
                 <button
-                  onClick={() => scrollToSection("#about")}
+                  onClick={() => scrollToSection("#concept")}
                   className="text-muted-foreground hover:text-foreground text-sm transition-colors"
-                  data-testid="link-footer-about"
+                  data-testid="link-footer-concept"
                 >
-                  О проекте
+                  О нас
                 </button>
               </li>
               <li>

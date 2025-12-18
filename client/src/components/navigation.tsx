@@ -4,10 +4,12 @@ import { Menu, X, Phone, Trees } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navItems = [
-  { href: "#about", label: "О проекте" },
+  { href: "#concept", label: "О нас" },
   { href: "#houses", label: "Дома" },
   { href: "#services", label: "Услуги" },
-  { href: "#booking", label: "Бронирование" },
+  { href: "#gallery", label: "Галерея" },
+  { href: "#faq", label: "FAQ" },
+  { href: "#booking", label: "Контакты" },
 ];
 
 export function Navigation() {

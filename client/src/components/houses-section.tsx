@@ -1,10 +1,9 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Users, Layers, Maximize, Bath, Flame, ChevronLeft, ChevronRight, X } from "lucide-react";
+import { Users, Layers, Maximize, Bath, Flame, ChevronLeft, ChevronRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { housesData } from "@/lib/data";
 import type { HouseData } from "@shared/schema";
@@ -21,63 +20,84 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
     setCurrentImageIndex((prev) => (prev - 1 + house.images.length) % house.images.length);
   };
 
+  const scrollToBooking = () => {
+    setIsModalOpen(false);
+    document.querySelector("#booking")?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
     <>
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-50px" }}
-        transition={{ duration: 0.6, delay: index * 0.1 }}
+        transition={{ duration: 0.6, delay: index * 0.15 }}
       >
-        <Card className="group overflow-hidden hover-elevate cursor-pointer" onClick={() => setIsModalOpen(true)} data-testid={`card-house-${house.id}`}>
-          <div className="relative aspect-[16/10] overflow-hidden">
-            <img
-              src={house.images[0]}
-              alt={house.name}
-              className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-            <div className="absolute bottom-4 left-4 right-4">
-              <h3 className="font-serif text-xl text-white font-semibold mb-1">{house.name}</h3>
-              <p className="text-white/80 text-sm">от {house.priceFrom.toLocaleString()} руб/сут</p>
-            </div>
-            <div className="absolute top-4 right-4 flex flex-wrap gap-2">
-              {house.hasSauna && (
-                <Badge variant="secondary" className="bg-white/90 text-foreground">
-                  <Flame className="w-3 h-3 mr-1" />
-                  Сауна
-                </Badge>
-              )}
-              {house.hasBathTub && (
-                <Badge variant="secondary" className="bg-white/90 text-foreground">
-                  <Bath className="w-3 h-3 mr-1" />
-                  Чан
-                </Badge>
-              )}
-            </div>
+        <Card 
+          className="group cursor-pointer overflow-hidden hover-elevate"
+          onClick={() => setIsModalOpen(true)}
+          data-testid={`card-house-${house.id}`}
+        >
+        <div className="relative aspect-[4/3] overflow-hidden">
+          <img
+            src={house.images[0]}
+            alt={house.name}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+          
+          <div className="absolute top-4 right-4 flex gap-2">
+            {house.hasSauna && (
+              <div className="bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-md flex items-center gap-1.5 text-sm font-medium">
+                <Flame className="w-4 h-4 text-orange-500" />
+                Сауна
+              </div>
+            )}
+            {house.hasBathTub && (
+              <div className="bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-md flex items-center gap-1.5 text-sm font-medium">
+                <Bath className="w-4 h-4 text-blue-500" />
+                Чан
+              </div>
+            )}
           </div>
-          <div className="p-5">
-            <div className="flex flex-wrap items-center gap-4 mb-4 text-sm text-muted-foreground">
-              <div className="flex items-center gap-1.5">
-                <Maximize className="w-4 h-4" />
-                <span>{house.area} кв.м</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Layers className="w-4 h-4" />
-                <span>{house.floors} {house.floors === 1 ? "этаж" : "этажа"}</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <Users className="w-4 h-4" />
-                <span>до {house.maxGuests} гостей</span>
-              </div>
-            </div>
-            <p className="text-muted-foreground text-sm line-clamp-2 mb-4">
-              {house.description}
+
+          <div className="absolute bottom-0 left-0 right-0 p-6">
+            <h3 className="font-serif text-2xl sm:text-3xl text-white font-semibold mb-2">
+              {house.name}
+            </h3>
+            <p className="text-white/80 text-sm mb-3">
+              максимальная вместимость {house.maxGuests} {house.maxGuests === 1 ? "человек" : "человека"}
             </p>
-            <Button variant="outline" className="w-full" data-testid={`button-view-house-${house.id}`}>
-              Подробнее
+          </div>
+        </div>
+
+        <div className="p-5">
+          <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+            {house.description}
+          </p>
+
+          <div className="flex flex-wrap gap-3 mb-5 text-sm">
+            {house.features.slice(0, 4).map((feature, idx) => (
+              <div key={idx} className="flex items-center gap-1.5 text-muted-foreground">
+                <Check className="w-4 h-4 text-primary" />
+                {feature}
+              </div>
+            ))}
+          </div>
+
+          <div className="flex items-end justify-between flex-wrap gap-4">
+            <div>
+              <span className="text-sm text-muted-foreground">от</span>
+              <span className="text-3xl font-serif font-bold text-foreground ml-2">
+                {house.priceFrom.toLocaleString()}
+              </span>
+              <span className="text-muted-foreground ml-1">р.</span>
+            </div>
+            <Button data-testid={`button-book-house-${house.id}`}>
+              Забронировать
             </Button>
           </div>
+        </div>
         </Card>
       </motion.div>
 
@@ -100,7 +120,7 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
               <>
                 <button
                   onClick={(e) => { e.stopPropagation(); prevImage(); }}
-                  className="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 rounded-full p-2 hover-elevate"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 rounded-full p-2.5 hover-elevate"
                   data-testid={`button-prev-image-${house.id}`}
                   aria-label="Предыдущее фото"
                 >
@@ -108,18 +128,18 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
                 </button>
                 <button
                   onClick={(e) => { e.stopPropagation(); nextImage(); }}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 rounded-full p-2 hover-elevate"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 rounded-full p-2.5 hover-elevate"
                   data-testid={`button-next-image-${house.id}`}
                   aria-label="Следующее фото"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
                   {house.images.map((_, idx) => (
                     <button
                       key={idx}
                       onClick={(e) => { e.stopPropagation(); setCurrentImageIndex(idx); }}
-                      className={`w-2 h-2 rounded-full transition-colors ${
+                      className={`w-2.5 h-2.5 rounded-full transition-colors ${
                         idx === currentImageIndex ? "bg-white" : "bg-white/50"
                       }`}
                       data-testid={`button-image-dot-${house.id}-${idx}`}
@@ -134,30 +154,30 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
           <div className="grid md:grid-cols-2 gap-6 mt-6">
             <div>
               <h4 className="font-medium text-foreground mb-3">Характеристики</h4>
-              <div className="space-y-2 text-sm text-muted-foreground">
+              <div className="space-y-2.5 text-sm text-muted-foreground">
                 <div className="flex items-center gap-2">
-                  <Maximize className="w-4 h-4" />
+                  <Maximize className="w-4 h-4 text-primary" />
                   <span>Площадь: {house.area} кв.м</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Layers className="w-4 h-4" />
+                  <Layers className="w-4 h-4 text-primary" />
                   <span>Этажей: {house.floors}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Users className="w-4 h-4" />
+                  <Users className="w-4 h-4 text-primary" />
                   <span>До {house.maxGuests} гостей</span>
                 </div>
                 {house.hasSeparateBedroom && (
-                  <div className="text-primary font-medium">Отдельная спальня</div>
+                  <div className="font-medium text-foreground">Отдельная спальня</div>
                 )}
               </div>
             </div>
             <div>
               <h4 className="font-medium text-foreground mb-3">Удобства</h4>
-              <ul className="space-y-1.5 text-sm text-muted-foreground">
+              <ul className="space-y-2 text-sm text-muted-foreground">
                 {house.features.map((feature, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="text-primary mt-0.5">•</span>
+                    <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
                     {feature}
                   </li>
                 ))}
@@ -165,20 +185,17 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
             </div>
           </div>
 
-          <div className="mt-6 pt-4 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="mt-6 pt-5 border-t border-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
-              <p className="text-2xl font-serif font-bold text-foreground">
+              <p className="text-3xl font-serif font-bold text-foreground">
                 от {house.priceFrom.toLocaleString()} руб
               </p>
               <p className="text-sm text-muted-foreground">за сутки</p>
             </div>
             <Button
               size="lg"
-              onClick={() => {
-                setIsModalOpen(false);
-                document.querySelector("#booking")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              data-testid={`button-book-house-${house.id}`}
+              onClick={scrollToBooking}
+              data-testid={`button-book-house-modal-${house.id}`}
             >
               Забронировать
             </Button>
@@ -194,23 +211,26 @@ export function HousesSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="houses" className="py-20 lg:py-32 bg-muted/30" ref={ref}>
+    <section id="houses" className="py-20 lg:py-28 bg-background" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12 lg:mb-16"
+          className="text-center mb-14"
         >
           <p className="text-primary text-sm tracking-widest uppercase mb-4">
-            Выберите свой вариант
+            Проживание
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground">
-            Дома для проживания
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground mb-4">
+            Уютные дома
           </h2>
+          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+            Мы продумали всё до мелочей — вам остается только отдыхать!
+          </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid md:grid-cols-2 gap-10 lg:gap-14">
           {housesData.map((house, index) => (
             <HouseCard key={house.id} house={house} index={index} />
           ))}

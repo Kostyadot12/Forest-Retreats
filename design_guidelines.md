@@ -1,168 +1,145 @@
-# Design Guidelines: Forest Retreat Website
+# Design Guidelines: Forest Retreat Website (Barnhouse-Inspired)
 
-## Design Approach: Reference-Based (Airbnb + Minimalist Nature Aesthetic)
+## Design Approach: Barnhouse.rent Inspired
 
-Drawing inspiration from Airbnb's hospitality UX patterns combined with Scandinavian minimalism and natural aesthetics. The design emphasizes spaciousness, natural imagery, and serene atmosphere.
+A modern, minimalist vacation rental website inspired by barnhouse.rent. Clean layouts, prominent pricing, horizontal image cards with text overlays, and smooth scroll animations. Forest color palette maintained.
 
 ## Core Design Principles
 
-1. **Nature-First**: Let forest imagery and natural textures dominate
-2. **Breathing Space**: Generous whitespace creates calm, retreat-like feeling
-3. **Tactile Minimalism**: Simple, organic shapes with subtle depth
-4. **Seamless Journey**: Smooth scroll-triggered animations guide discovery
+1. **Content-First**: Large images, prominent pricing, clear CTAs
+2. **Horizontal Flow**: Alternating image/text sections for services
+3. **Marquee Movement**: Scrolling ticker for key benefits
+4. **Tabbed Navigation**: Concept tabs for quick info access
+5. **Grid Gallery**: Masonry-style photo display
+
+## Page Structure (barnhouse.rent style)
+
+1. **Hero** - Full viewport with dark overlay, marquee ticker at bottom
+2. **Concept** - Tabbed cards (Digital Detox, Eco, SPA, Pet-friendly)
+3. **Houses** - 2-column grid, large images, prominent pricing
+4. **Features** - 3-column icon grid with descriptions
+5. **Services** - Alternating image/text horizontal cards
+6. **Promotions** - 3-column discount cards with badges
+7. **Gallery** - Masonry photo grid
+8. **FAQ** - Accordion questions
+9. **Booking** - Form + contact info sidebar
+10. **Footer** - Multi-column links
 
 ## Typography
 
 **Font System**: 
 - Primary: 'Playfair Display' (serif, elegant headings)
 - Secondary: 'Inter' (sans-serif, body text)
-- Load via Google Fonts CDN
 
 **Hierarchy**:
-- Hero H1: 4xl to 6xl, Playfair Display, font-bold
-- Section H2: 3xl to 5xl, Playfair Display, font-semibold  
-- H3 Subheadings: xl to 2xl, Inter, font-medium
+- Hero H1: 3xl to 7xl, Playfair Display, font-bold
+- Section H2: 3xl to 5xl, Playfair Display, font-semibold
+- H3 Subheadings: 2xl to 3xl, Playfair Display, font-semibold
 - Body: base to lg, Inter, font-normal, leading-relaxed
-- Small Text: sm, Inter, tracking-wide (for labels, captions)
+- Labels: xs to sm, Inter, tracking-widest, uppercase
 
 ## Layout & Spacing
 
-**Spacing Scale**: Use Tailwind units of 4, 8, 12, 16, 20, 24, 32
-- Section padding: py-20 (desktop), py-12 (mobile)
-- Container max-width: max-w-7xl
-- Content blocks: space-y-8 to space-y-16
-- Grid gaps: gap-8 (desktop), gap-6 (mobile)
+**Spacing Scale**:
+- Section padding: py-20 lg:py-28
+- Container: max-w-7xl
+- Grid gaps: gap-6 to gap-14
 
-**Grid System**:
-- House catalog: 2 columns (lg:grid-cols-2)
-- Features/Benefits: 3 columns (lg:grid-cols-3)
-- Services: 2 columns with image-text split
+**Grid Patterns**:
+- Houses: md:grid-cols-2 gap-10 lg:gap-14
+- Features: sm:grid-cols-2 lg:grid-cols-3 gap-6
+- Promotions: md:grid-cols-3 gap-6
+- Gallery: grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3
 
-## Component Library
-
-### Navigation
-- Fixed transparent header with blur backdrop (backdrop-blur-md)
-- Smooth scroll anchors to sections
-- Logo left, menu center, CTA button right
-- Mobile: Hamburger menu with slide-in drawer
+## Component Patterns
 
 ### Hero Section
-- Full viewport height (min-h-screen)
-- Large background image with subtle overlay
-- Centered headline + subheadline + primary CTA
-- Scroll indicator at bottom
-- Buttons on images: Use backdrop-blur-sm bg-white/20 for glass effect
+- Full viewport, dark gradient overlay
+- Centered large headline + subheadline
+- Two CTA buttons (primary + outline with glass effect)
+- Phone number below buttons
+- Marquee ticker at bottom with icons
+- Scroll indicator above ticker
+
+### Concept Tabs
+- Horizontal button tabs (mobile: flex-wrap)
+- Card displays active concept with icon + description
+- Smooth tab transitions
 
 ### House Cards
-- Large image with 16:10 aspect ratio
-- Overlay gradient on hover revealing details
-- Title, capacity icon, size, price
-- "View Details" CTA appears on hover
-- Border-radius: rounded-2xl
-- Shadow: shadow-lg on hover (transition-all duration-300)
+- Large 4:3 aspect image
+- Gradient overlay at bottom
+- Name + guest count on image
+- Features checkmarks below
+- Prominent "from X,XXX р." pricing
+- Book button aligned right
 
-### Service Sections (Sauna, Bath Tub)
-- Split layout: Image 50% / Content 50%
-- Alternate image left/right between sections
-- Include pricing, duration, capacity prominently
-- Icons for key features
+### Services
+- Full-width alternating sections
+- Image on left/right (alternating)
+- Service name + description
+- Duration + capacity badges
+- Extras list if available
+- Large pricing + CTA
 
-### Benefits Grid
-- Icon + Heading + Short description
-- Icons: Use Lucide React (Trees, MapPin, PawPrint, etc.)
-- Centered text alignment
-- Hover: subtle scale transform (scale-105)
+### Promotions
+- Cards with badge in top-right corner
+- Icon + title + description
+- Three promotional offers
 
-### Booking Form
-- Clean, spacious inputs with labels
-- Date picker, guest selector, textarea for requests
-- Large submit button
-- Contact info sidebar (phone, email)
+### Gallery
+- Masonry grid layout
+- Hover scale effect on images
+- First and sixth images span 2 columns
 
-### Footer
-- Multi-column: About, Navigation, Contact, Social
-- Simple, text-focused
-- Copyright and legal links
+### FAQ Accordion
+- Radix Accordion component
+- Question as trigger, answer as content
+- Collapsible single mode
 
 ## Animations
 
-**Scroll Animations** (Framer Motion):
-- Fade in + slide up for sections (y: 50 to 0, opacity: 0 to 1)
-- Stagger children in grids (0.1s delay between items)
-- Parallax on hero background (subtle, slow)
+**Framer Motion**:
+- Fade in + slide up for sections (y: 30-50 to 0)
+- Marquee: infinite horizontal scroll (30s duration)
+- Stagger children: 0.05-0.15s delay
+- Tab content: opacity + y transition
 
-**Micro-interactions**:
-- Button hover: scale-105, shadow increase
-- Card hover: shadow-2xl, subtle lift
-- Image hover: slight zoom (scale-110) within container
-- Link underline: expand from center (transition-all)
+**Interactions**:
+- Image hover: scale-105 (duration-500 or duration-700)
+- Button hover: built-in elevate system
+- Card click: opens modal
 
-**Keep animations subtle** - duration: 500-700ms, ease-out timing
+## Color Usage
 
-## Images
-
-### Hero Section
-Large, cinematic forest/cabin image:
-- High-quality photo of cabins in forest setting at golden hour
-- Slightly desaturated for text legibility
-- Dimensions: 1920x1080 minimum
-- Position: center, cover
-
-### House Galleries
-Each house needs 6-8 photos:
-- Exterior shots (forest view, terrace)
-- Interior living spaces (cozy, warm lighting)
-- Bedroom close-ups
-- Sauna/bath facilities
-- Outdoor amenities (fire pit, BBQ area)
-
-### Service Sections
-- Lifestyle imagery: People enjoying sauna, bath tub in forest
-- Close-ups of wood textures, steam, natural materials
-- Dimensions: 800x600 minimum
-
-### Benefits/Features
-- Optional: Icon-based (no photos needed)
-- Or small circular images (400x400) for visual interest
+Forest palette with CSS custom properties:
+- Primary: Deep forest green (--primary)
+- Background: Light cream/white (--background)
+- Card: Slightly elevated surface (--card)
+- Muted: Secondary text and icons
+- Accents: Orange for fire/sauna, Blue for water/bath
 
 ## Responsive Behavior
 
 **Breakpoints**:
-- Mobile: < 640px (stack everything)
+- Mobile: < 640px (single column)
 - Tablet: 640-1024px (2-column grids)
 - Desktop: > 1024px (full layouts)
 
 **Mobile Optimizations**:
-- Hero: 70vh height, smaller text
-- House cards: Full width, vertical stack
-- Services: Image above content
-- Forms: Single column
-- Navigation: Hamburger menu
+- Hero: smaller text, stacked buttons
+- Houses: single column
+- Features: 2-column
+- Services: stacked image above content
+- Navigation: hamburger menu with slide-in panel
 
-## Accessibility
+## Key Differences from Original
 
-- Focus states: ring-2 ring-offset-2 (forest green)
-- Alt text for all images
-- ARIA labels for icon buttons
-- Sufficient contrast ratios (AA standard)
-- Keyboard navigation support
-
-## Key Pages Structure
-
-**Homepage Flow**:
-1. Hero (with booking CTA)
-2. About/Philosophy (2 columns: text + image)
-3. Houses Overview (grid of 4 cards)
-4. Services (Sauna + Bath sections)
-5. Benefits (3-column grid)
-6. Booking Form
-7. Footer
-
-**House Detail Pages**:
-1. Image gallery (large main + thumbnails)
-2. Specifications grid
-3. Amenities list with icons
-4. Pricing table
-5. Booking widget (sticky sidebar)
-
-This creates a luxurious yet accessible forest retreat experience that feels modern, peaceful, and inviting.
+1. Replaced About section with Concept tabs
+2. Added marquee ticker to hero
+3. Larger house card images with overlay text
+4. Added Features grid section
+5. Added Promotions section
+6. Added Gallery section
+7. Added FAQ accordion
+8. More nav items in header/mobile menu
