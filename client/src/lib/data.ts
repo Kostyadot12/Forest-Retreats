@@ -1,19 +1,26 @@
 import { HouseData, ServiceData, BenefitData } from "@shared/schema";
 
 import heroForest from "@assets/IMG_0927_1766131171454.jpg";
-import bigCabinFront from "@assets/IMG_0930_1766131171454.jpg";
-import bigCabinSide from "@assets/IMG_0934-HDR_1766131171454.jpg";
 import saunaFront from "@assets/IMG_0949-HDR_1766131171454.jpg";
 import saunaSide from "@assets/IMG_0958-HDR_1766131171454.jpg";
 import bbqZone from "@assets/IMG_0961_1766131171454.jpg";
 
 import pineForest from "@assets/IMG_0929_1766131755609.jpg";
 import chillZoneBar from "@assets/IMG_0943-HDR_1766131755609.jpg";
-import interiorMirror from "@assets/IMG_1009_1766131755609.jpg";
 import cabinsNight from "@assets/IMG_1073-HDR_1766131755609.jpg";
 import woodenBear from "@assets/IMG_1069_1766131755609.jpg";
 import chillZonePath from "@assets/IMG_1063-HDR_1766131755609.jpg";
 import aframeLights from "@assets/IMG_1057-HDR_1766131755609.jpg";
+
+import bigCabinExterior from "@assets/IMG_0930_1766132101674.jpg";
+import bigCabinLiving from "@assets/IMG_0989_1766132101674.jpg";
+import bigCabinDining from "@assets/IMG_0993_1766132101674.jpg";
+import bigCabinKitchen from "@assets/IMG_1001_1766132101674.jpg";
+import bigCabinBedroom from "@assets/IMG_1008_1766132101674.jpg";
+import bigCabinMirror from "@assets/IMG_1009_1766132101674.jpg";
+import bigCabinBathroom from "@assets/IMG_1010_1766132101674.jpg";
+import bigCabinBathroomDetails from "@assets/IMG_1013_1766132101674.jpg";
+import bigCabinInterior from "@assets/IMG_1020_1766132101674.jpg";
 
 export const housesData: HouseData[] = [
   {
@@ -36,7 +43,17 @@ export const housesData: HouseData[] = [
       "Парковка у домика",
       "Закрытая территория"
     ],
-    images: [bigCabinFront, bigCabinSide]
+    images: [
+      bigCabinExterior,
+      bigCabinInterior,
+      bigCabinLiving,
+      bigCabinKitchen,
+      bigCabinDining,
+      bigCabinBedroom,
+      bigCabinMirror,
+      bigCabinBathroom,
+      bigCabinBathroomDetails
+    ]
   },
   {
     id: "small-cabin",
@@ -58,7 +75,7 @@ export const housesData: HouseData[] = [
       "Парковка у домика",
       "Закрытая территория"
     ],
-    images: [bigCabinSide, bigCabinFront]
+    images: [aframeLights, cabinsNight]
   }
 ];
 
@@ -123,13 +140,13 @@ export const benefitsData: BenefitData[] = [
 ];
 
 export const heroImage = heroForest;
-export const cabinImages = { bigCabinFront, bigCabinSide, pineForest };
+export const cabinImages = { bigCabinExterior, bigCabinInterior, pineForest };
 
 export const galleryImages = [
   { url: aframeLights, alt: "А-фрейм домик с гирляндами" },
   { url: pineForest, alt: "Сосновый лес" },
   { url: chillZoneBar, alt: "Chill Zone бар" },
-  { url: interiorMirror, alt: "Интерьер домика" },
+  { url: bigCabinMirror, alt: "Интерьер домика" },
   { url: cabinsNight, alt: "Домики ночью" },
   { url: woodenBear, alt: "Деревянный медведь" },
   { url: chillZonePath, alt: "Дорожка к Chill Zone" },
