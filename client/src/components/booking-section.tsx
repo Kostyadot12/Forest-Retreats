@@ -373,14 +373,14 @@ export function BookingSection() {
                 Расположение
               </h3>
               <a
-                href="https://yandex.ru/maps/-/CLD4EAip"
+                href="https://yandex.ru/maps/11070/kirov-oblast/house/kirovskaya_ulitsa_15/YEAYcg5hQUwHQFtifXtzeXRrZg==/?ll=49.491890%2C58.728882&z=17.12"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-start gap-3 text-muted-foreground hover:text-foreground transition-colors"
                 data-testid="link-address-booking"
               >
                 <MapPin className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
-                <p>Кировская обл., Юрьянский р-н, пгт. Мурыгино, Фестивальная ул.</p>
+                <p>Кировская улица, 15, пгт. Мурыгино, Юрьянский район, Кировская область</p>
               </a>
             </Card>
 

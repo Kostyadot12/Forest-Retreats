@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Play } from "lucide-react";
+import { Play, ExternalLink } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import heroImage from "@assets/IMG_0927_1766131171454.jpg";
 
 export function VideoSection() {
   const ref = useRef(null);
@@ -33,18 +35,43 @@ export function VideoSection() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="relative rounded-lg overflow-hidden shadow-xl"
         >
-          <div className="aspect-video">
-            <iframe
-              src="https://disk.yandex.ru/i/B3Gup_CGteJm_g"
-              width="100%"
-              height="100%"
-              frameBorder="0"
-              allow="autoplay; fullscreen"
-              allowFullScreen
-              className="w-full h-full"
-              data-testid="video-review-iframe"
+          <a
+            href="https://disk.yandex.ru/i/B3Gup_CGteJm_g"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block relative aspect-video group"
+            data-testid="link-video-review"
+          >
+            <img
+              src={heroImage}
+              alt="Видео-обзор ProGlamp Сосны"
+              className="w-full h-full object-cover"
             />
-          </div>
+            <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors flex items-center justify-center">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/90 group-hover:bg-white flex items-center justify-center transition-all group-hover:scale-110">
+                <Play className="w-8 h-8 sm:w-10 sm:h-10 text-primary ml-1" fill="currentColor" />
+              </div>
+            </div>
+          </a>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="text-center mt-6"
+        >
+          <Button asChild size="lg" variant="outline">
+            <a
+              href="https://disk.yandex.ru/i/B3Gup_CGteJm_g"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="button-watch-video"
+            >
+              <ExternalLink className="w-4 h-4 mr-2" />
+              Смотреть видео
+            </a>
+          </Button>
         </motion.div>
       </div>
     </section>
