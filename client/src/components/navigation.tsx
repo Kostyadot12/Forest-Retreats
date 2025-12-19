@@ -111,14 +111,14 @@ export function Navigation() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-x-0 top-16 z-40 bg-background/98 backdrop-blur-lg border-b border-border lg:hidden shadow-lg"
+            className="fixed inset-x-0 top-16 z-40 bg-zinc-900/95 backdrop-blur-lg border-b border-white/10 lg:hidden shadow-lg"
           >
             <nav className="flex flex-col p-3 gap-0.5">
               {navItems.map((item) => (
                 <button
                   key={item.href}
                   onClick={() => scrollToSection(item.href)}
-                  className="px-4 py-3.5 text-left text-base font-medium text-foreground/80 hover:text-foreground hover:bg-accent rounded-md transition-colors"
+                  className="px-4 py-3.5 text-left text-base font-medium text-white/90 hover:text-white hover:bg-white/10 rounded-md transition-colors"
                   data-testid={`link-mobile-nav-${item.href.slice(1)}`}
                 >
                   {item.label}
