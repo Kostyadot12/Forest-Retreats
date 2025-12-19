@@ -69,7 +69,7 @@ export function HeroSection() {
         >
           ProGlamp Сосны
           <br />
-          <span className="text-white/90">загородный отдых в сосновом лесу</span>
+          <span className="text-white/90 whitespace-nowrap">загородный отдых в сосновом лесу</span>
         </motion.h1>
 
         <motion.p
