@@ -126,7 +126,8 @@ export function Navigation() {
               ))}
               <Button
                 onClick={() => scrollToSection("#booking")}
-                className="mt-3 py-6"
+                size="sm"
+                className="mt-3"
                 data-testid="button-book-mobile"
               >
                 Забронировать
