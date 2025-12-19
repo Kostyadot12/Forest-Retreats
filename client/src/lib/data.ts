@@ -1,14 +1,19 @@
 import { HouseData, ServiceData, BenefitData } from "@shared/schema";
 
 import heroForest from "@assets/IMG_0927_1766131171454.jpg";
-import forestInside from "@assets/IMG_0929_1766131171454.jpg";
 import bigCabinFront from "@assets/IMG_0930_1766131171454.jpg";
 import bigCabinSide from "@assets/IMG_0934-HDR_1766131171454.jpg";
-import chillZoneInside from "@assets/IMG_0940-HDR_1766131171454.jpg";
-import chillZoneOutside from "@assets/IMG_0943-HDR_1766131171454.jpg";
 import saunaFront from "@assets/IMG_0949-HDR_1766131171454.jpg";
 import saunaSide from "@assets/IMG_0958-HDR_1766131171454.jpg";
 import bbqZone from "@assets/IMG_0961_1766131171454.jpg";
+
+import pineForest from "@assets/IMG_0929_1766131755609.jpg";
+import chillZoneBar from "@assets/IMG_0943-HDR_1766131755609.jpg";
+import interiorMirror from "@assets/IMG_1009_1766131755609.jpg";
+import cabinsNight from "@assets/IMG_1073-HDR_1766131755609.jpg";
+import woodenBear from "@assets/IMG_1069_1766131755609.jpg";
+import chillZonePath from "@assets/IMG_1063-HDR_1766131755609.jpg";
+import aframeLights from "@assets/IMG_1057-HDR_1766131755609.jpg";
 
 export const housesData: HouseData[] = [
   {
@@ -118,15 +123,14 @@ export const benefitsData: BenefitData[] = [
 ];
 
 export const heroImage = heroForest;
-export const cabinImages = { bigCabinFront, bigCabinSide, forestInside };
+export const cabinImages = { bigCabinFront, bigCabinSide, pineForest };
 
 export const galleryImages = [
-  { url: bigCabinFront, alt: "Большой А-фрейм домик" },
-  { url: bigCabinSide, alt: "А-фрейм домик вечером" },
-  { url: forestInside, alt: "Сосновый лес" },
-  { url: saunaFront, alt: "Русская баня" },
-  { url: saunaSide, alt: "Баня сбоку" },
-  { url: chillZoneOutside, alt: "Chill Zone снаружи" },
-  { url: chillZoneInside, alt: "Chill Zone бар" },
-  { url: bbqZone, alt: "Мангальная зона" },
+  { url: aframeLights, alt: "А-фрейм домик с гирляндами" },
+  { url: pineForest, alt: "Сосновый лес" },
+  { url: chillZoneBar, alt: "Chill Zone бар" },
+  { url: interiorMirror, alt: "Интерьер домика" },
+  { url: cabinsNight, alt: "Домики ночью" },
+  { url: woodenBear, alt: "Деревянный медведь" },
+  { url: chillZonePath, alt: "Дорожка к Chill Zone" },
 ];
