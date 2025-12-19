@@ -1,17 +1,12 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Flame, Utensils, Users, Clock, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Flame, Utensils } from "lucide-react";
 import { servicesData } from "@/lib/data";
 
 export function ServicesSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  const scrollToBooking = () => {
-    document.querySelector("#booking")?.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <section id="services" className="py-20 lg:py-28 bg-card" ref={ref}>
@@ -69,48 +64,9 @@ export function ServicesSection() {
                   {service.name}
                 </h3>
 
-                <p className="text-muted-foreground leading-relaxed mb-6">
+                <p className="text-muted-foreground leading-relaxed">
                   {service.description}
                 </p>
-
-                <div className="flex flex-wrap gap-6 mb-6 text-sm">
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <Clock className="w-4 h-4 text-primary" />
-                    {service.duration}
-                  </div>
-                  <div className="flex items-center gap-2 text-muted-foreground">
-                    <Users className="w-4 h-4 text-primary" />
-                    {service.capacity}
-                  </div>
-                </div>
-
-                {service.extras && (
-                  <div className="mb-6">
-                    <p className="text-sm font-medium text-foreground mb-2">Дополнительно:</p>
-                    <ul className="space-y-1 text-sm text-muted-foreground">
-                      {service.extras.map((extra, idx) => (
-                        <li key={idx} className="flex items-center justify-between">
-                          <span>{extra.name}</span>
-                          <span className="font-medium">+{extra.price.toLocaleString()} руб</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
-                <div className="flex items-end gap-6 flex-wrap">
-                  <div>
-                    <span className="text-sm text-muted-foreground">от</span>
-                    <span className="text-3xl font-serif font-bold text-foreground ml-2">
-                      {service.price.toLocaleString()}
-                    </span>
-                    <span className="text-muted-foreground ml-1">руб</span>
-                  </div>
-                  <Button onClick={scrollToBooking} data-testid={`button-book-service-${service.id}`}>
-                    Забронировать
-                    <ArrowRight className="w-4 h-4 ml-2" />
-                  </Button>
-                </div>
               </div>
             </motion.div>
           ))}
