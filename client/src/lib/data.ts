@@ -5,6 +5,17 @@ import saunaFront from "@assets/IMG_0949-HDR_1766131171454.jpg";
 import saunaSide from "@assets/IMG_0958-HDR_1766131171454.jpg";
 import bbqZone from "@assets/IMG_0961_1766131171454.jpg";
 
+import saunaExterior from "@assets/IMG_0958-HDR_1766136307377.jpg";
+import saunaRoom from "@assets/IMG_1036_1766136307377.jpg";
+import saunaStove from "@assets/IMG_1038_1766136307377.jpg";
+import saunaRobes from "@assets/IMG_1039_1766136307377.jpg";
+import saunaInterior1 from "@assets/IMG_1040-HDR_1766136307377.jpg";
+import saunaInterior2 from "@assets/IMG_1043-HDR_1766136307377.jpg";
+import saunaHeater from "@assets/IMG_1047_1766136307377.jpg";
+import saunaHats from "@assets/IMG_1048_1766136307377.jpg";
+import saunaDecor from "@assets/IMG_1050_1766136307377.jpg";
+import saunaRobesWall from "@assets/IMG_1051_1766136307377.jpg";
+
 import pineForest from "@assets/IMG_0929_1766131755609.jpg";
 import chillZoneBar from "@assets/IMG_0943-HDR_1766131755609.jpg";
 import cabinsNight from "@assets/IMG_1073-HDR_1766131755609.jpg";
@@ -115,7 +126,19 @@ export const servicesData: ServiceData[] = [
     price: 3000,
     duration: "2 часа",
     capacity: "До 6 человек",
-    image: saunaFront
+    image: saunaFront,
+    images: [
+      saunaExterior,
+      saunaInterior1,
+      saunaInterior2,
+      saunaHeater,
+      saunaRoom,
+      saunaStove,
+      saunaRobes,
+      saunaRobesWall,
+      saunaHats,
+      saunaDecor
+    ]
   },
   {
     id: "bbq",

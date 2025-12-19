@@ -1,8 +1,72 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { Flame, Utensils } from "lucide-react";
+import { useRef, useState } from "react";
+import { Flame, Utensils, ChevronLeft, ChevronRight } from "lucide-react";
 import { servicesData } from "@/lib/data";
+import type { ServiceData } from "@shared/schema";
+
+function ServiceImageCarousel({ service }: { service: ServiceData }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const images = service.images || [service.image];
+
+  const nextImage = () => {
+    setCurrentIndex((prev) => (prev + 1) % images.length);
+  };
+
+  const prevImage = () => {
+    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
+
+  return (
+    <div className="relative">
+      {images.length > 1 && (
+        <button
+          onClick={prevImage}
+          className="absolute -left-4 sm:-left-6 top-1/2 -translate-y-1/2 z-10 bg-primary text-primary-foreground rounded-full p-2.5 sm:p-3 shadow-lg hover:scale-105 transition-transform"
+          data-testid={`button-prev-service-image-${service.id}`}
+          aria-label="Предыдущее фото"
+        >
+          <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
+        </button>
+      )}
+      
+      <div className="aspect-[4/3] rounded-lg overflow-hidden mx-6 sm:mx-0">
+        <img
+          src={images[currentIndex]}
+          alt={`${service.name} - фото ${currentIndex + 1}`}
+          className="w-full h-full object-cover transition-opacity duration-300"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+      </div>
+      
+      {images.length > 1 && (
+        <>
+          <button
+            onClick={nextImage}
+            className="absolute -right-4 sm:-right-6 top-1/2 -translate-y-1/2 z-10 bg-primary text-primary-foreground rounded-full p-2.5 sm:p-3 shadow-lg hover:scale-105 transition-transform"
+            data-testid={`button-next-service-image-${service.id}`}
+            aria-label="Следующее фото"
+          >
+            <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
+          </button>
+          <div className="flex justify-center gap-1.5 mt-3">
+            {images.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => setCurrentIndex(idx)}
+                className={`w-2 h-2 rounded-full transition-colors ${
+                  idx === currentIndex ? "bg-primary" : "bg-muted-foreground/30"
+                }`}
+                data-testid={`button-service-image-dot-${service.id}-${idx}`}
+                aria-label={`Перейти к фото ${idx + 1}`}
+              />
+            ))}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
 
 export function ServicesSection() {
   const ref = useRef(null);
@@ -38,14 +102,18 @@ export function ServicesSection() {
               data-testid={`service-card-${service.id}`}
             >
               <div className={index % 2 === 1 ? "lg:order-2" : ""}>
-                <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
-                  <img
-                    src={service.image}
-                    alt={service.name}
-                    className="w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-                </div>
+                {service.images && service.images.length > 1 ? (
+                  <ServiceImageCarousel service={service} />
+                ) : (
+                  <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
+                    <img
+                      src={service.image}
+                      alt={service.name}
+                      className="w-full h-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                  </div>
+                )}
               </div>
 
               <div className={index % 2 === 1 ? "lg:order-1" : ""}>

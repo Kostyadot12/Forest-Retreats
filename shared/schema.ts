@@ -48,6 +48,7 @@ export interface ServiceData {
   capacity?: string;
   extras?: { name: string; price: number }[];
   image: string;
+  images?: string[];
 }
 
 export interface BenefitData {
