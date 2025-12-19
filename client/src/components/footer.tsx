@@ -1,4 +1,5 @@
-import { Trees, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
+import logoImage from "@assets/2025-12-19_15.58.30_1766149130339.jpg";
 
 export function Footer() {
   const scrollToSection = (href: string) => {
@@ -20,10 +21,11 @@ export function Footer() {
               className="flex items-center gap-2 mb-4"
               data-testid="link-footer-logo"
             >
-              <Trees className="w-6 h-6 text-primary" />
-              <span className="font-serif text-lg font-semibold text-foreground">
-                ProGlamp Сосны
-              </span>
+              <img 
+                src={logoImage} 
+                alt="ProGlamp Сосны" 
+                className="h-12 w-auto object-contain"
+              />
             </button>
             <p className="text-muted-foreground text-sm leading-relaxed">
               Загородный отдых в сосновом лесу недалеко от Кирова.

@@ -1,7 +1,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Trees } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logoImage from "@assets/2025-12-19_15.58.30_1766149130339.jpg";
 
 const navItems = [
   { href: "#concept", label: "О нас" },
@@ -50,14 +51,11 @@ export function Navigation() {
               className="flex items-center gap-2 group"
               data-testid="link-logo"
             >
-              <Trees className={`w-7 h-7 transition-colors duration-300 ${
-                isScrolled ? "text-primary" : "text-white"
-              }`} />
-              <span className={`font-serif text-xl font-semibold transition-colors duration-300 ${
-                isScrolled ? "text-foreground" : "text-white"
-              }`}>
-                ProGlamp Сосны
-              </span>
+              <img 
+                src={logoImage} 
+                alt="ProGlamp Сосны" 
+                className="h-10 lg:h-12 w-auto object-contain"
+              />
             </button>
 
             <nav className="hidden lg:flex items-center gap-1">

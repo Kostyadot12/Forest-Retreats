@@ -59,15 +59,15 @@ import galleryXbox from "@assets/IMG_1095_1766133149465.jpg";
 export const housesData: HouseData[] = [
   {
     id: "big-cabin",
-    name: "Большой А-фрейм",
+    name: "Дом №1 А-фрейм",
     description: "Просторный двухэтажный А-образный домик с панорамными окнами и видом на сосны. Много света, тёплая атмосфера и продуманное внутреннее пространство. Идеально для романтического отдыха или праздника в узком кругу.",
-    area: 45,
+    area: 36,
     floors: 2,
     maxGuests: 4,
     hasSeparateBedroom: true,
     hasSauna: true,
     hasBathTub: false,
-    priceFrom: 7000,
+    priceFrom: 6990,
     features: [
       "Панорамные окна",
       "Вид на сосновый лес",
@@ -91,15 +91,15 @@ export const housesData: HouseData[] = [
   },
   {
     id: "small-cabin",
-    name: "Маленький домик",
+    name: "Дом №2",
     description: "Уютный компактный домик для романтического отдыха вдвоём. Новый уютный домик с панорамными окнами и видом на сосны. Заезжайте налегке и просто отдыхайте — никаких бытовых забот.",
-    area: 30,
+    area: 24,
     floors: 1,
-    maxGuests: 2,
+    maxGuests: 4,
     hasSeparateBedroom: false,
     hasSauna: true,
     hasBathTub: false,
-    priceFrom: 5000,
+    priceFrom: 5990,
     features: [
       "Панорамные окна",
       "Вид на сосновый лес",

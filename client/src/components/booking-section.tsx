@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { MapPin, Clock, Send, Loader2, Phone, Mail } from "lucide-react";
-import { SiVk } from "react-icons/si";
+import { SiVk, SiTelegram } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -310,7 +310,7 @@ export function BookingSection() {
               </h3>
               <div className="space-y-4">
                 <a
-                  href="tel:+79001234567"
+                  href="tel:+79583980856"
                   className="flex items-center gap-3 text-foreground hover:text-primary transition-colors group"
                   data-testid="link-contact-phone"
                 >
@@ -318,12 +318,12 @@ export function BookingSection() {
                     <Phone className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="font-medium">+7 (900) 123-45-67</p>
+                    <p className="font-medium">+7 (958) 398-08-56</p>
                     <p className="text-sm text-muted-foreground">Позвонить</p>
                   </div>
                 </a>
                 <a
-                  href="mailto:info@proglamp-sosny.ru"
+                  href="mailto:sosenka2025@yandex.ru"
                   className="flex items-center gap-3 text-foreground hover:text-primary transition-colors group"
                   data-testid="link-contact-email"
                 >
@@ -331,8 +331,23 @@ export function BookingSection() {
                     <Mail className="w-5 h-5 text-primary" />
                   </div>
                   <div>
-                    <p className="font-medium">info@proglamp-sosny.ru</p>
+                    <p className="font-medium">sosenka2025@yandex.ru</p>
                     <p className="text-sm text-muted-foreground">Написать</p>
+                  </div>
+                </a>
+                <a
+                  href="https://t.me/+79583980856"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 text-foreground hover:text-primary transition-colors group"
+                  data-testid="link-contact-telegram"
+                >
+                  <div className="w-10 h-10 rounded-full bg-[#0088CC]/10 flex items-center justify-center group-hover:bg-[#0088CC]/20 transition-colors">
+                    <SiTelegram className="w-5 h-5 text-[#0088CC]" />
+                  </div>
+                  <div>
+                    <p className="font-medium">ProGlamp Сосны</p>
+                    <p className="text-sm text-muted-foreground">Мы в Телеграм</p>
                   </div>
                 </a>
                 <a
