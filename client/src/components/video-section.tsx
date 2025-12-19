@@ -3,7 +3,6 @@ import { useInView } from "framer-motion";
 import { useRef } from "react";
 import { Play, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroImage from "@assets/IMG_0927_1766131171454.jpg";
 
 export function VideoSection() {
   const ref = useRef(null);
@@ -35,24 +34,16 @@ export function VideoSection() {
           transition={{ duration: 0.6, delay: 0.2 }}
           className="relative rounded-lg overflow-hidden shadow-xl"
         >
-          <a
-            href="https://disk.yandex.ru/i/B3Gup_CGteJm_g"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="block relative aspect-video group"
-            data-testid="link-video-review"
-          >
-            <img
-              src={heroImage}
-              alt="Видео-обзор ProGlamp Сосны"
-              className="w-full h-full object-cover"
+          <div className="aspect-video" data-testid="video-rutube-embed">
+            <iframe
+              src="https://rutube.ru/play/embed/7f43390d9bf3c401f85c1f763a1530fa/"
+              frameBorder="0"
+              allow="clipboard-write; autoplay"
+              allowFullScreen
+              className="w-full h-full"
+              title="Видео-обзор ProGlamp Сосны"
             />
-            <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors flex items-center justify-center">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white/90 group-hover:bg-white flex items-center justify-center transition-all group-hover:scale-110">
-                <Play className="w-8 h-8 sm:w-10 sm:h-10 text-primary ml-1" fill="currentColor" />
-              </div>
-            </div>
-          </a>
+          </div>
         </motion.div>
 
         <motion.div
@@ -63,13 +54,13 @@ export function VideoSection() {
         >
           <Button asChild size="lg" variant="outline">
             <a
-              href="https://disk.yandex.ru/i/B3Gup_CGteJm_g"
+              href="https://rutube.ru/video/7f43390d9bf3c401f85c1f763a1530fa/"
               target="_blank"
               rel="noopener noreferrer"
               data-testid="button-watch-video"
             >
               <ExternalLink className="w-4 h-4 mr-2" />
-              Смотреть видео
+              Смотреть на RuTube
             </a>
           </Button>
         </motion.div>
