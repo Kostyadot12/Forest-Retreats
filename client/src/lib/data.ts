@@ -22,6 +22,16 @@ import bigCabinBathroom from "@assets/IMG_1010_1766132101674.jpg";
 import bigCabinBathroomDetails from "@assets/IMG_1013_1766132101674.jpg";
 import bigCabinInterior from "@assets/IMG_1020_1766132101674.jpg";
 
+import smallCabinExterior from "@assets/IMG_1076-HDR_1766132470678.jpg";
+import smallCabinTerrace from "@assets/IMG_1082-HDR_1766132470678.jpg";
+import smallCabinLiving from "@assets/IMG_1086_1766132470678.jpg";
+import smallCabinBedroom from "@assets/IMG_1089_1766132470678.jpg";
+import smallCabinTable from "@assets/IMG_1091_1766132470678.jpg";
+import smallCabinKitchen from "@assets/IMG_1092_1766132470678.jpg";
+import smallCabinBathroom from "@assets/IMG_1094_1766132470678.jpg";
+import smallCabinXbox from "@assets/IMG_1095_1766132470678.jpg";
+import smallCabinInterior from "@assets/IMG_20251127_154535_1766132470678.jpg";
+
 export const housesData: HouseData[] = [
   {
     id: "big-cabin",
@@ -57,10 +67,10 @@ export const housesData: HouseData[] = [
   },
   {
     id: "small-cabin",
-    name: "Маленький А-фрейм",
-    description: "Уютный компактный А-образный домик для романтического отдыха вдвоём. Новый уютный домик с панорамными окнами и видом на сосны. Заезжайте налегке и просто отдыхайте — никаких бытовых забот.",
+    name: "Маленький домик",
+    description: "Уютный компактный домик для романтического отдыха вдвоём. Новый уютный домик с панорамными окнами и видом на сосны. Заезжайте налегке и просто отдыхайте — никаких бытовых забот.",
     area: 30,
-    floors: 2,
+    floors: 1,
     maxGuests: 2,
     hasSeparateBedroom: false,
     hasSauna: true,
@@ -69,13 +79,23 @@ export const housesData: HouseData[] = [
     features: [
       "Панорамные окна",
       "Вид на сосновый лес",
-      "Терраса",
+      "Терраса с креслами",
       "Кухня со всем необходимым",
       "Постельное бельё и полотенца",
       "Парковка у домика",
-      "Закрытая территория"
+      "Xbox с играми"
     ],
-    images: [aframeLights, cabinsNight]
+    images: [
+      smallCabinExterior,
+      smallCabinTerrace,
+      smallCabinInterior,
+      smallCabinLiving,
+      smallCabinBedroom,
+      smallCabinKitchen,
+      smallCabinTable,
+      smallCabinBathroom,
+      smallCabinXbox
+    ]
   }
 ];
 
