@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
-import { Flame, Utensils, ChevronLeft, ChevronRight } from "lucide-react";
+import { Flame, Utensils, Wine, ChevronLeft, ChevronRight } from "lucide-react";
 import { servicesData } from "@/lib/data";
 import type { ServiceData } from "@shared/schema";
 
@@ -118,13 +118,17 @@ export function ServicesSection() {
 
               <div className={index % 2 === 1 ? "lg:order-1" : ""}>
                 <div className="flex items-center gap-2 sm:gap-3 mb-3 sm:mb-4">
-                  {service.id === "sauna" ? (
+                  {service.id === "sauna" && (
                     <Flame className="w-6 h-6 sm:w-8 sm:h-8 text-orange-500" />
-                  ) : (
+                  )}
+                  {service.id === "bbq" && (
                     <Utensils className="w-6 h-6 sm:w-8 sm:h-8 text-amber-600" />
                   )}
+                  {service.id === "chillzone" && (
+                    <Wine className="w-6 h-6 sm:w-8 sm:h-8 text-purple-500" />
+                  )}
                   <span className="text-xs tracking-widest uppercase text-muted-foreground">
-                    {service.id === "sauna" ? "Баня" : "Барбекю"}
+                    {service.id === "sauna" ? "Баня" : service.id === "bbq" ? "Барбекю" : "Бар"}
                   </span>
                 </div>
 

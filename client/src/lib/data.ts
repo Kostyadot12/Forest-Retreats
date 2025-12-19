@@ -16,6 +16,11 @@ import saunaHats from "@assets/IMG_1048_1766136307377.jpg";
 import saunaDecor from "@assets/IMG_1050_1766136307377.jpg";
 import saunaRobesWall from "@assets/IMG_1051_1766136307377.jpg";
 
+import chillZone1 from "@assets/IMG_0940-HDR_1766136380814.jpg";
+import chillZone2 from "@assets/IMG_0943-HDR_1766136380814.jpg";
+import chillZone3 from "@assets/IMG_1063-HDR_1766136380814.jpg";
+import chillZoneBear from "@assets/IMG_1069_1766136380814.jpg";
+
 import pineForest from "@assets/IMG_0929_1766131755609.jpg";
 import chillZoneBar from "@assets/IMG_0943-HDR_1766131755609.jpg";
 import cabinsNight from "@assets/IMG_1073-HDR_1766131755609.jpg";
@@ -148,6 +153,21 @@ export const servicesData: ServiceData[] = [
     duration: "Без ограничений",
     capacity: "Включено в проживание",
     image: bbqZone
+  },
+  {
+    id: "chillzone",
+    name: "Chill Zone",
+    description: "Уютный бар под открытым небом с неоновой подсветкой и деревянным медведем в шапке-ушанке. Идеальное место для вечерних разговоров и напитков под звёздами.",
+    price: 0,
+    duration: "Без ограничений",
+    capacity: "Включено в проживание",
+    image: chillZone2,
+    images: [
+      chillZone2,
+      chillZone1,
+      chillZone3,
+      chillZoneBear
+    ]
   }
 ];
 
