@@ -8,7 +8,6 @@ const navItems = [
   { href: "#houses", label: "Дома" },
   { href: "#services", label: "Услуги" },
   { href: "#gallery", label: "Галерея" },
-  { href: "#faq", label: "FAQ" },
   { href: "#booking", label: "Контакты" },
 ];
 

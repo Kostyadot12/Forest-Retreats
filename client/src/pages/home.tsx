@@ -6,7 +6,6 @@ import { FeaturesSection } from "@/components/features-section";
 import { ServicesSection } from "@/components/services-section";
 import { PromotionsSection } from "@/components/promotions-section";
 import { GallerySection } from "@/components/gallery-section";
-import { FaqSection } from "@/components/faq-section";
 import { BookingSection } from "@/components/booking-section";
 import { Footer } from "@/components/footer";
 
@@ -22,7 +21,6 @@ export default function Home() {
         <ServicesSection />
         <PromotionsSection />
         <GallerySection />
-        <FaqSection />
         <BookingSection />
       </main>
       <Footer />
