@@ -108,7 +108,7 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
       </motion.div>
 
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto overflow-x-visible sm:overflow-visible">
           <DialogHeader>
             <DialogTitle className="font-serif text-2xl">{house.name}</DialogTitle>
             <DialogDescription className="text-muted-foreground">
@@ -116,44 +116,50 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
             </DialogDescription>
           </DialogHeader>
           
-          <div className="relative aspect-[16/9] rounded-lg overflow-hidden mt-4 bg-muted">
-            <img
-              src={house.images[currentImageIndex]}
-              alt={`${house.name} - фото ${currentImageIndex + 1}`}
-              className={`w-full h-full object-cover transition-opacity duration-300 ${
-                loadedImages.has(house.images[currentImageIndex]) ? "opacity-100" : "opacity-0"
-              }`}
-            />
-            {!loadedImages.has(house.images[currentImageIndex]) && (
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
-              </div>
+          <div className="relative mt-4">
+            {house.images.length > 1 && (
+              <button
+                onClick={(e) => { e.stopPropagation(); prevImage(); }}
+                className="absolute -left-4 sm:-left-14 top-1/2 -translate-y-1/2 z-10 bg-primary text-primary-foreground rounded-full p-3 sm:p-4 shadow-lg hover:scale-105 transition-transform"
+                data-testid={`button-prev-image-${house.id}`}
+                aria-label="Предыдущее фото"
+              >
+                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+              </button>
             )}
+            
+            <div className="aspect-[16/9] rounded-lg overflow-hidden bg-muted mx-8 sm:mx-0">
+              <img
+                src={house.images[currentImageIndex]}
+                alt={`${house.name} - фото ${currentImageIndex + 1}`}
+                className={`w-full h-full object-cover transition-opacity duration-300 ${
+                  loadedImages.has(house.images[currentImageIndex]) ? "opacity-100" : "opacity-0"
+                }`}
+              />
+              {!loadedImages.has(house.images[currentImageIndex]) && (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+                </div>
+              )}
+            </div>
+            
             {house.images.length > 1 && (
               <>
                 <button
-                  onClick={(e) => { e.stopPropagation(); prevImage(); }}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 bg-white/90 rounded-full p-2.5 hover-elevate"
-                  data-testid={`button-prev-image-${house.id}`}
-                  aria-label="Предыдущее фото"
-                >
-                  <ChevronLeft className="w-5 h-5" />
-                </button>
-                <button
                   onClick={(e) => { e.stopPropagation(); nextImage(); }}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 bg-white/90 rounded-full p-2.5 hover-elevate"
+                  className="absolute -right-4 sm:-right-14 top-1/2 -translate-y-1/2 z-10 bg-primary text-primary-foreground rounded-full p-3 sm:p-4 shadow-lg hover:scale-105 transition-transform"
                   data-testid={`button-next-image-${house.id}`}
                   aria-label="Следующее фото"
                 >
-                  <ChevronRight className="w-5 h-5" />
+                  <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
                 </button>
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+                <div className="flex justify-center gap-2 mt-4">
                   {house.images.map((_, idx) => (
                     <button
                       key={idx}
                       onClick={(e) => { e.stopPropagation(); setCurrentImageIndex(idx); }}
                       className={`w-2.5 h-2.5 rounded-full transition-colors ${
-                        idx === currentImageIndex ? "bg-white" : "bg-white/50"
+                        idx === currentImageIndex ? "bg-primary" : "bg-muted-foreground/30"
                       }`}
                       data-testid={`button-image-dot-${house.id}-${idx}`}
                       aria-label={`Перейти к фото ${idx + 1}`}
