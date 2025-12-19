@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
-import { ChevronDown, Trees, Mountain, Sparkles, Heart, Leaf, Star } from "lucide-react";
+import { ChevronDown, Trees, Mountain, Sparkles, Heart, Leaf, Star, Phone } from "lucide-react";
+import { SiVk, SiTelegram } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { heroImage } from "@/lib/data";
+import logoImage from "@assets/2025-12-19_15.58.30-removebg-preview_1766149671232.png";
 
 function MarqueeTicker() {
   const items = [
@@ -61,6 +63,19 @@ export function HeroSection() {
       </div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8 }}
+          className="mb-4 sm:mb-6"
+        >
+          <img 
+            src={logoImage} 
+            alt="ProGlamp Сосны" 
+            className="h-24 sm:h-32 md:h-40 lg:h-48 w-auto mx-auto brightness-0 invert"
+          />
+        </motion.div>
+
         <motion.h1
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
@@ -106,11 +121,65 @@ export function HeroSection() {
           </Button>
         </motion.div>
 
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.7 }}
+          className="flex items-center justify-center gap-3 mt-6"
+        >
+          <a
+            href="https://vk.com/club234228629"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="button-vk-hero"
+          >
+            <Button
+              variant="outline"
+              size="lg"
+              className="border-white/40 text-white backdrop-blur-sm bg-white/10 px-4 sm:px-6"
+            >
+              <SiVk className="w-5 h-5 mr-2" />
+              <span className="hidden sm:inline">ВКонтакте</span>
+              <span className="sm:hidden">VK</span>
+            </Button>
+          </a>
+          <a
+            href="https://t.me/+79583980856"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-testid="button-telegram-hero"
+          >
+            <Button
+              variant="outline"
+              size="lg"
+              className="border-white/40 text-white backdrop-blur-sm bg-white/10 px-4 sm:px-6"
+            >
+              <SiTelegram className="w-5 h-5 mr-2" />
+              <span className="hidden sm:inline">Телеграм</span>
+              <span className="sm:hidden">TG</span>
+            </Button>
+          </a>
+          <a
+            href="tel:+79583980856"
+            data-testid="button-call-hero"
+          >
+            <Button
+              variant="outline"
+              size="lg"
+              className="border-white/40 text-white backdrop-blur-sm bg-white/10 px-4 sm:px-6"
+            >
+              <Phone className="w-5 h-5 mr-2" />
+              <span className="hidden sm:inline">Позвонить</span>
+              <span className="sm:hidden">Звонок</span>
+            </Button>
+          </a>
+        </motion.div>
+
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.8 }}
-          className="inline-block mt-6 sm:mt-10 text-white/70 text-sm sm:text-lg tracking-wide"
+          className="inline-block mt-6 sm:mt-8 text-white/70 text-sm sm:text-lg tracking-wide"
           data-testid="text-location-hero"
         >
           Кировская область, 20 минут от Кирова
