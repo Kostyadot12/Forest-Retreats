@@ -5,12 +5,12 @@ import { heroImage } from "@/lib/data";
 
 function MarqueeTicker() {
   const items = [
-    { icon: Trees, text: "Отдых для всей семьи" },
-    { icon: Heart, text: "Душевное наполнение" },
-    { icon: Mountain, text: "Живописная природа" },
-    { icon: Sparkles, text: "Уединение и тишина" },
-    { icon: Leaf, text: "Экологичный отдых" },
-    { icon: Star, text: "Премиум комфорт" },
+    { icon: Trees, text: "Сосновый лес" },
+    { icon: Heart, text: "Романтический отдых" },
+    { icon: Mountain, text: "20 минут от Кирова" },
+    { icon: Sparkles, text: "Полная перезагрузка" },
+    { icon: Leaf, text: "Свежий воздух" },
+    { icon: Star, text: "Новые домики" },
   ];
 
   const duplicatedItems = [...items, ...items, ...items, ...items];
@@ -67,9 +67,9 @@ export function HeroSection() {
           transition={{ duration: 0.8, delay: 0.2 }}
           className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight mb-6"
         >
-          Аренда домика с сауной:
+          ProGlamp Сосны
           <br />
-          <span className="text-white/90">лес, природа, тишина</span>
+          <span className="text-white/90">загородный отдых в сосновом лесу</span>
         </motion.h1>
 
         <motion.p
@@ -78,7 +78,7 @@ export function HeroSection() {
           transition={{ duration: 0.8, delay: 0.4 }}
           className="text-white/80 text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto mb-10 leading-relaxed"
         >
-          Тишина и романтика — отдых от города в красивом месте на природе
+          Природа и комфорт дополняют друг друга. Всего 20 минут от Кирова — и вы в месте, где время замедляется.
         </motion.p>
 
         <motion.div
@@ -106,16 +106,15 @@ export function HeroSection() {
           </Button>
         </motion.div>
 
-        <motion.a
-          href="tel:+79685268068"
+        <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.8 }}
-          className="inline-block mt-10 text-white/70 hover:text-white text-lg transition-colors tracking-wide"
-          data-testid="link-phone-hero"
+          className="inline-block mt-10 text-white/70 text-lg tracking-wide"
+          data-testid="text-location-hero"
         >
-          +7 (968) 526-80-68
-        </motion.a>
+          Кировская область, 20 минут от Кирова
+        </motion.p>
       </div>
 
       <motion.button

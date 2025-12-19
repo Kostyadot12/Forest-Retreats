@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Flame, Droplets, Users, Clock, ArrowRight } from "lucide-react";
+import { Flame, Utensils, Users, Clock, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { servicesData } from "@/lib/data";
 
@@ -23,10 +23,10 @@ export function ServicesSection() {
           className="text-center mb-14"
         >
           <p className="text-primary text-sm tracking-widest uppercase mb-4">
-            СПА и отдых
+            Досуг и отдых
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground">
-            Дополнительные услуги
+            На территории
           </h2>
         </motion.div>
 
@@ -58,10 +58,10 @@ export function ServicesSection() {
                   {service.id === "sauna" ? (
                     <Flame className="w-8 h-8 text-orange-500" />
                   ) : (
-                    <Droplets className="w-8 h-8 text-blue-500" />
+                    <Utensils className="w-8 h-8 text-amber-600" />
                   )}
                   <span className="text-xs tracking-widest uppercase text-muted-foreground">
-                    {service.id === "sauna" ? "Парная" : "Купель"}
+                    {service.id === "sauna" ? "Баня" : "Барбекю"}
                   </span>
                 </div>
 

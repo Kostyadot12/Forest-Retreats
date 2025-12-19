@@ -1,125 +1,80 @@
 import { HouseData, ServiceData, BenefitData } from "@shared/schema";
 
-import cabin1 from "@assets/stock_images/luxury_wooden_cabin__50e313ea.jpg";
-import cabin2 from "@assets/stock_images/luxury_wooden_cabin__c9086535.jpg";
-import cabin3 from "@assets/stock_images/luxury_wooden_cabin__14ba8eb4.jpg";
-import interior1 from "@assets/stock_images/wooden_cabin_interio_36243b7d.jpg";
-import interior2 from "@assets/stock_images/wooden_cabin_interio_28e805ff.jpg";
-import hotTub1 from "@assets/stock_images/outdoor_hot_tub_saun_4d17e926.jpg";
-import hotTub2 from "@assets/stock_images/outdoor_hot_tub_saun_e6381a54.jpg";
-import forest from "@assets/stock_images/misty_pine_forest_mo_d9b6acb3.jpg";
+import heroForest from "@assets/IMG_0927_1766131171454.jpg";
+import forestInside from "@assets/IMG_0929_1766131171454.jpg";
+import bigCabinFront from "@assets/IMG_0930_1766131171454.jpg";
+import bigCabinSide from "@assets/IMG_0934-HDR_1766131171454.jpg";
+import chillZoneInside from "@assets/IMG_0940-HDR_1766131171454.jpg";
+import chillZoneOutside from "@assets/IMG_0943-HDR_1766131171454.jpg";
+import saunaFront from "@assets/IMG_0949-HDR_1766131171454.jpg";
+import saunaSide from "@assets/IMG_0958-HDR_1766131171454.jpg";
+import bbqZone from "@assets/IMG_0961_1766131171454.jpg";
 
 export const housesData: HouseData[] = [
   {
-    id: "house-1",
-    name: "Дом №1",
-    description: "Просторный двухэтажный дом со свободной планировкой и видом на многовековой лес. Идеально подходит для семейного отдыха или компании друзей.",
-    area: 65,
+    id: "big-cabin",
+    name: "Большой А-фрейм",
+    description: "Просторный двухэтажный А-образный домик с панорамными окнами и видом на сосны. Много света, тёплая атмосфера и продуманное внутреннее пространство. Идеально для романтического отдыха или праздника в узком кругу.",
+    area: 45,
     floors: 2,
     maxGuests: 4,
-    hasSeparateBedroom: false,
-    hasSauna: true,
-    hasBathTub: true,
-    priceFrom: 10000,
-    features: [
-      "Кондиционер",
-      "Кухня со всем необходимым",
-      "Smart TV со спутником",
-      "Финская сауна",
-      "Банный чан у террасы",
-      "Костровая чаша, мангал, казан",
-      "Постельное бельё и полотенца"
-    ],
-    images: [cabin1, interior1, cabin2]
-  },
-  {
-    id: "house-2",
-    name: "Дом №2",
-    description: "Уютный двухэтажный дом с отдельной спальней на втором этаже. Вместительный вариант для большой компании или семьи с детьми.",
-    area: 75,
-    floors: 2,
-    maxGuests: 6,
     hasSeparateBedroom: true,
     hasSauna: true,
-    hasBathTub: true,
-    priceFrom: 10000,
+    hasBathTub: false,
+    priceFrom: 7000,
     features: [
-      "Отдельная спальня",
-      "Винный холодильник",
+      "Панорамные окна",
+      "Вид на сосновый лес",
+      "Терраса с креслами",
       "Кухня со всем необходимым",
-      "Smart TV со спутником",
-      "Финская сауна",
-      "Банный чан у террасы",
-      "Костровая чаша, мангал, казан"
+      "Постельное бельё и полотенца",
+      "Парковка у домика",
+      "Закрытая территория"
     ],
-    images: [cabin2, interior2, cabin1]
+    images: [bigCabinFront, bigCabinSide]
   },
   {
-    id: "house-3",
-    name: "Дом №3",
-    description: "Компактный одноэтажный дом для романтического отдыха вдвоём или небольшой семьи. Уют и всё необходимое для комфортного проживания.",
-    area: 36,
-    floors: 1,
-    maxGuests: 3,
+    id: "small-cabin",
+    name: "Маленький А-фрейм",
+    description: "Уютный компактный А-образный домик для романтического отдыха вдвоём. Новый уютный домик с панорамными окнами и видом на сосны. Заезжайте налегке и просто отдыхайте — никаких бытовых забот.",
+    area: 30,
+    floors: 2,
+    maxGuests: 2,
     hasSeparateBedroom: false,
-    hasSauna: false,
-    hasBathTub: true,
-    priceFrom: 8000,
+    hasSauna: true,
+    hasBathTub: false,
+    priceFrom: 5000,
     features: [
+      "Панорамные окна",
+      "Вид на сосновый лес",
+      "Терраса",
       "Кухня со всем необходимым",
-      "Банный чан у террасы",
-      "Костровая чаша, мангал",
       "Постельное бельё и полотенца",
-      "Вид на лес"
+      "Парковка у домика",
+      "Закрытая территория"
     ],
-    images: [cabin3, interior1, cabin2]
-  },
-  {
-    id: "house-4",
-    name: "Дом №4",
-    description: "Уютный одноэтажный домик со свободной планировкой. Прекрасный выбор для тихого отдыха в окружении природы.",
-    area: 36,
-    floors: 1,
-    maxGuests: 3,
-    hasSeparateBedroom: false,
-    hasSauna: false,
-    hasBathTub: true,
-    priceFrom: 8000,
-    features: [
-      "Кухня со всем необходимым",
-      "Банный чан у террасы",
-      "Костровая чаша, мангал",
-      "Постельное бельё и полотенца",
-      "Вид на лес"
-    ],
-    images: [cabin1, interior2, cabin3]
+    images: [bigCabinSide, bigCabinFront]
   }
 ];
 
 export const servicesData: ServiceData[] = [
   {
-    id: "bath-tub",
-    name: "Банный чан на дровах",
-    description: "Сибирский банный чан — новое прочтение древней традиции парения. Полностью расслабьте мышцы и тело, снизьте нервное напряжение, выведите токсины. Чаны рассчитаны на 2-6 человек и сохраняют комфортную температуру до 4 часов.",
-    price: 7000,
-    duration: "Топка 4-5 часов",
-    capacity: "2-6 человек",
-    extras: [
-      { name: "Повторная топка без слива", price: 4000 },
-      { name: "Цитрусы и пихтовые ветки", price: 1000 },
-      { name: "Травяные запарки", price: 1000 },
-      { name: "Ванна Клеопатры", price: 1500 }
-    ],
-    image: hotTub1
+    id: "sauna",
+    name: "Русская баня",
+    description: "Настоящая бревенчатая баня на дровах для глубокого расслабления. Снимите усталость после рабочей недели, очистите тело и душу. Баня рассчитана на компанию до 6 человек.",
+    price: 3000,
+    duration: "2 часа",
+    capacity: "До 6 человек",
+    image: saunaFront
   },
   {
-    id: "sauna",
-    name: "Финская сауна",
-    description: "Финская сауна способствует очищению организма от шлаков, повышает общий жизненный тонус, улучшает кровообращение и снимает усталость. Расположена в домах №1 и №2. Допустимо использование банных веников.",
-    price: 5000,
-    duration: "3 часа",
-    capacity: "До 4 человек",
-    image: hotTub2
+    id: "bbq",
+    name: "Мангальная зона",
+    description: "Оборудованная мангальная зона для приготовления шашлыка и вкусных вечеров на свежем воздухе. Мангал с крышей, чтобы погода не испортила планы.",
+    price: 0,
+    duration: "Без ограничений",
+    capacity: "Включено в проживание",
+    image: bbqZone
   }
 ];
 
@@ -127,51 +82,51 @@ export const benefitsData: BenefitData[] = [
   {
     id: "location",
     icon: "MapPin",
-    title: "43 км от Москвы",
-    description: "Всего час езды от города, а кажется — другое измерение"
+    title: "20 минут от Кирова",
+    description: "Близко от города, но уже в сосновом лесу"
   },
   {
     id: "nature",
     icon: "Trees",
-    title: "Многовековой лес",
-    description: "Ёлки, тишина и гармония с природой"
-  },
-  {
-    id: "dog-friendly",
-    icon: "PawPrint",
-    title: "Dog-friendly",
-    description: "Мы любим животных и рады четвероногим гостям"
+    title: "Сосновый лес",
+    description: "Тишина, свежий воздух и полная перезагрузка"
   },
   {
     id: "comfort",
     icon: "Home",
-    title: "Полный комфорт",
-    description: "Всё необходимое для идеального отдыха"
+    title: "Новые домики",
+    description: "Панорамные окна, всё продумано для комфорта"
   },
   {
-    id: "activities",
+    id: "sauna",
     icon: "Flame",
-    title: "Активный досуг",
-    description: "Тюбинги, теннис, настольные игры"
+    title: "Баня на дровах",
+    description: "Настоящая русская баня для глубокого расслабления"
   },
   {
-    id: "peace",
-    icon: "Moon",
-    title: "Тишина и покой",
-    description: "Место, где время замедляется"
+    id: "bbq",
+    icon: "Utensils",
+    title: "Мангальная зона",
+    description: "Оборудованное место для вкусных вечеров"
+  },
+  {
+    id: "chill",
+    icon: "Wine",
+    title: "Chill Zone",
+    description: "Уютное пространство для разговоров"
   }
 ];
 
-export const heroImage = forest;
-export const cabinImages = { cabin1, cabin2, cabin3, interior1, interior2 };
+export const heroImage = heroForest;
+export const cabinImages = { bigCabinFront, bigCabinSide, forestInside };
 
 export const galleryImages = [
-  { url: cabin1, alt: "Уютный домик в лесу" },
-  { url: interior1, alt: "Интерьер гостиной" },
-  { url: hotTub1, alt: "Банный чан" },
-  { url: cabin2, alt: "Дом с террасой" },
-  { url: forest, alt: "Лесная атмосфера" },
-  { url: interior2, alt: "Спальня" },
-  { url: cabin3, alt: "Вид на домик" },
-  { url: hotTub2, alt: "СПА под открытым небом" },
+  { url: bigCabinFront, alt: "Большой А-фрейм домик" },
+  { url: bigCabinSide, alt: "А-фрейм домик вечером" },
+  { url: forestInside, alt: "Сосновый лес" },
+  { url: saunaFront, alt: "Русская баня" },
+  { url: saunaSide, alt: "Баня сбоку" },
+  { url: chillZoneOutside, alt: "Chill Zone снаружи" },
+  { url: chillZoneInside, alt: "Chill Zone бар" },
+  { url: bbqZone, alt: "Мангальная зона" },
 ];

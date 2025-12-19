@@ -1,8 +1,16 @@
-# Forest Retreat Website (Лесная Тишина)
+# ProGlamp Сосны Website
 
 ## Overview
 
-A booking website for a forest cabin retreat near Moscow. The site showcases cozy forest cabins with amenities like saunas and hot tubs, allows visitors to learn about services, and submit booking requests. Built as a single-page application with smooth scroll navigation and nature-inspired aesthetics.
+A booking website for ProGlamp Сосны - a glamping retreat in pine forest near Kirov, Russia. Located in Kirov Oblast, Murygin village. The site showcases 2 A-frame cabins with panoramic windows, sauna, BBQ area, and chill zone. Built as a single-page application with smooth scroll navigation and nature-inspired aesthetics.
+
+## Business Details
+- **Location**: Kировская обл., Юрьянский р-н, пгт. Мурыгино, Фестивальная ул.
+- **Distance**: 20 minutes from Kirov
+- **Cabins**: 2 (big and small A-frame)
+- **Amenities**: Russian sauna, BBQ zone, Chill Zone bar, parking
+- **Check-in**: 15:00 / Check-out: 12:00
+- **Age restriction**: 21+
 
 ## User Preferences
 

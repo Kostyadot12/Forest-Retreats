@@ -8,21 +8,21 @@ import { Badge } from "@/components/ui/badge";
 const promotions = [
   {
     icon: Gift,
-    title: "Скидка 20% в День Рождения",
-    description: "На проживание. При заезде предъявите паспорт администратору.",
-    badge: "-20%"
+    title: "Романтический отдых",
+    description: "Идеально для пар: уединённый домик, тишина соснового леса, время вдвоём.",
+    badge: "ХИТ"
   },
   {
     icon: Calendar,
-    title: "Скидка 30% на буднях",
-    description: "При бронировании от 2-х суток с воскресенья по пятницу.",
-    badge: "-30%"
+    title: "Выходные с близкими",
+    description: "Спокойный отдых в кругу семьи или праздник с друзьями.",
+    badge: "ТОП"
   },
   {
     icon: Star,
-    title: "Программа лояльности",
-    description: "Каждое 5-е бронирование — сауна или чан в подарок.",
-    badge: "VIP"
+    title: "Полная перезагрузка",
+    description: "Отключитесь от города, отдохните в тишине соснового леса.",
+    badge: "NEW"
   }
 ];
 
@@ -40,13 +40,13 @@ export function PromotionsSection() {
           className="text-center mb-12"
         >
           <p className="text-primary text-sm tracking-widest uppercase mb-4">
-            Специальные предложения
+            Преимущества
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground">
-            Акции
+            Почему мы
           </h2>
           <p className="text-muted-foreground text-base mt-4 max-w-xl mx-auto">
-            Акции не суммируются и не распространяются на праздничные дни
+            Всё для комфортного отдыха от городской суеты
           </p>
         </motion.div>
 

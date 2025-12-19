@@ -1,40 +1,40 @@
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { useInView } from "framer-motion";
-import { Smartphone, Leaf, Sparkles, PawPrint } from "lucide-react";
+import { Users, Leaf, Sparkles, Trees } from "lucide-react";
 import { Card } from "@/components/ui/card";
 
 const concepts = [
   {
-    id: "detox",
-    icon: Smartphone,
-    title: "Цифровой detox",
-    description: "В домах намеренно нет Wi-Fi, чтобы вы могли качественно отдохнуть от гаджетов и городского ритма. Точка доступа есть у администратора.",
-  },
-  {
-    id: "eco",
-    icon: Leaf,
-    title: "Эко-туризм",
-    description: "Натуральные материалы, единение с природой, чистый лесной воздух. Мы заботимся об экологии и создаем пространство гармонии.",
-  },
-  {
-    id: "spa",
+    id: "romantic",
     icon: Sparkles,
-    title: "СПА на природе",
-    description: "Дровяная сауна, горячий банный чан под открытым небом — роскошное СПА с видом на лес в любое время года.",
+    title: "Романтический отдых",
+    description: "Идеальное место для влюблённых пар. Уединённый домик в сосновом лесу, тишина и атмосфера для вдвоём.",
   },
   {
-    id: "pet",
-    icon: PawPrint,
-    title: "Pet-friendly",
-    description: "Ждем вас и ваших пушистых друзей в гости! Пребывание с питомцем — 1000 руб. за сутки.",
+    id: "relax",
+    icon: Leaf,
+    title: "Перезагрузка",
+    description: "Здесь не слышно города, не нужно спешить и ничего решать. Только вы, лес и комфортное пространство для отдыха.",
+  },
+  {
+    id: "family",
+    icon: Users,
+    title: "Выходные с близкими",
+    description: "Спокойный отдых в кругу семьи или праздник в узком кругу друзей. Закрытая территория и всё для комфорта.",
+  },
+  {
+    id: "nature",
+    icon: Trees,
+    title: "Единение с природой",
+    description: "Сосновый лес, свежий воздух и прогулки среди деревьев. Всего 20 минут от Кирова — и вы в другом мире.",
   },
 ];
 
 export function ConceptSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const [activeTab, setActiveTab] = useState("detox");
+  const [activeTab, setActiveTab] = useState("romantic");
 
   const activeConcept = concepts.find(c => c.id === activeTab);
 
@@ -51,10 +51,10 @@ export function ConceptSection() {
             Концепция
           </p>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground">
-            Лесная Тишина
+            Для кого подойдёт
           </h2>
           <p className="text-muted-foreground text-lg mt-4 max-w-2xl mx-auto">
-            Уединенная база отдыха вдали от города. Формат отдыха ориентирован на тишину, спокойствие и перезагрузку.
+            Отдых без шума, толп и суеты. Только вы и сосновый лес.
           </p>
         </motion.div>
 

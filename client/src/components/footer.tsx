@@ -1,4 +1,4 @@
-import { Trees, Phone, Mail, MapPin } from "lucide-react";
+import { Trees, MapPin } from "lucide-react";
 
 export function Footer() {
   const scrollToSection = (href: string) => {
@@ -22,12 +22,12 @@ export function Footer() {
             >
               <Trees className="w-6 h-6 text-primary" />
               <span className="font-serif text-lg font-semibold text-foreground">
-                Лесная Тишина
+                ProGlamp Сосны
               </span>
             </button>
             <p className="text-muted-foreground text-sm leading-relaxed">
-              Уютные домики в лесу для отдыха от городской суеты. 
-              Банный чан, сауна, природа и тишина.
+              Загородный отдых в сосновом лесу недалеко от Кирова.
+              Новые уютные домики, баня, мангальная зона.
             </p>
           </div>
 
@@ -76,40 +76,25 @@ export function Footer() {
           <div>
             <h4 className="font-medium text-foreground mb-4">Услуги</h4>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
-              <li>Банный чан на дровах</li>
-              <li>Финская сауна</li>
-              <li>Мангал и костровая чаша</li>
-              <li>Настольные игры</li>
-              <li>Тюбинги зимой</li>
+              <li>Русская баня на дровах</li>
+              <li>Мангальная зона</li>
+              <li>Chill Zone</li>
+              <li>Прогулки по лесу</li>
+              <li>Закрытая парковка</li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-medium text-foreground mb-4">Контакты</h4>
             <ul className="space-y-3">
-              <li>
-                <a
-                  href="tel:+79685268068"
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  data-testid="link-footer-phone"
-                >
-                  <Phone className="w-4 h-4" />
-                  +7 (968) 526-80-68
-                </a>
-              </li>
-              <li>
-                <a
-                  href="mailto:info@lesnaya-tishina.ru"
-                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  data-testid="link-footer-email"
-                >
-                  <Mail className="w-4 h-4" />
-                  info@lesnaya-tishina.ru
-                </a>
-              </li>
               <li className="flex items-start gap-2 text-sm text-muted-foreground">
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
-                <span>Московская область, 43 км от МКАД</span>
+                <span>Кировская обл., Юрьянский р-н, пгт. Мурыгино, Фестивальная ул.</span>
+              </li>
+              <li className="text-sm text-muted-foreground mt-4">
+                <p className="font-medium text-foreground mb-1">Условия проживания:</p>
+                <p>Заезд с 15:00 / Выезд до 12:00</p>
+                <p>Гости старше 21 года</p>
               </li>
             </ul>
           </div>
@@ -117,7 +102,7 @@ export function Footer() {
 
         <div className="mt-12 pt-8 border-t border-border flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-muted-foreground">
-            © {currentYear} Лесная Тишина. Все права защищены.
+            © {currentYear} ProGlamp Сосны. Все права защищены.
           </p>
           <div className="flex items-center gap-6 text-sm text-muted-foreground">
             <button 

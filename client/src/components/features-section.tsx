@@ -16,48 +16,48 @@ import {
 const features = [
   {
     icon: Trees,
-    title: "Панорамный вид на лес",
-    description: "Каждый дом с видом на сосновый бор"
+    title: "Панорамные окна",
+    description: "Вид на сосновый лес из каждого домика"
   },
   {
     icon: Flame,
-    title: "Дровяная сауна",
-    description: "Классическая парная с мягким паром"
+    title: "Баня на дровах",
+    description: "Русская баня для глубокого расслабления"
   },
   {
     icon: Utensils,
     title: "Мангальная зона",
-    description: "Беседка, мангал, все для барбекю"
-  },
-  {
-    icon: Thermometer,
-    title: "Теплый пол",
-    description: "Комфортная температура круглый год"
+    description: "Оборудованное место для шашлыка"
   },
   {
     icon: Coffee,
-    title: "Кухня с посудой",
-    description: "Всё для приготовления еды, чай и кофе"
-  },
-  {
-    icon: Shirt,
-    title: "Банные принадлежности",
-    description: "Полотенца, тапочки, гель, шампунь"
+    title: "Chill Zone",
+    description: "Уютное пространство для разговоров"
   },
   {
     icon: Mountain,
-    title: "Терраса с чаном",
-    description: "Горячая купель под открытым небом"
-  },
-  {
-    icon: Wifi,
-    title: "Wi-Fi у администратора",
-    description: "Связь когда нужно, detox когда хочется"
+    title: "Прогулки по лесу",
+    description: "Тихий сосновый лес прямо за порогом"
   },
   {
     icon: Car,
-    title: "Бесплатная парковка",
-    description: "Место для авто у каждого дома"
+    title: "Парковка у домика",
+    description: "Закрытая территория, авто у порога"
+  },
+  {
+    icon: Thermometer,
+    title: "Тёплая атмосфера",
+    description: "Уютные интерьеры с мягким светом"
+  },
+  {
+    icon: Shirt,
+    title: "Всё необходимое",
+    description: "Постельное бельё, полотенца, посуда"
+  },
+  {
+    icon: Wifi,
+    title: "Новые домики",
+    description: "Продуманное внутреннее пространство"
   }
 ];
 
