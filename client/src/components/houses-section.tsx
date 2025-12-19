@@ -61,10 +61,10 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
           
-          <div className="absolute top-4 right-4 flex gap-2">
+          <div className="absolute top-3 right-3 sm:top-4 sm:right-4 flex gap-2">
             {house.hasSauna && (
-              <div className="bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-md flex items-center gap-1.5 text-sm font-medium">
-                <Flame className="w-4 h-4 text-orange-500" />
+              <div className="bg-white/90 backdrop-blur-sm px-2 py-1 sm:px-3 sm:py-1.5 rounded-md flex items-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-medium">
+                <Flame className="w-3 h-3 sm:w-4 sm:h-4 text-orange-500" />
                 Русская баня
               </div>
             )}
@@ -76,42 +76,33 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
             )}
           </div>
 
-          <div className="absolute bottom-0 left-0 right-0 p-6">
-            <h3 className="font-serif text-2xl sm:text-3xl text-white font-semibold mb-2">
+          <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6">
+            <h3 className="font-serif text-xl sm:text-2xl md:text-3xl text-white font-semibold mb-1 sm:mb-2">
               {house.name}
             </h3>
-            <p className="text-white/80 text-sm mb-3">
-              максимальная вместимость {house.maxGuests} {house.maxGuests === 1 ? "человек" : "человека"}
+            <p className="text-white/80 text-xs sm:text-sm mb-2 sm:mb-3">
+              вместимость до {house.maxGuests} {house.maxGuests === 1 ? "человека" : "человек"}
             </p>
           </div>
         </div>
 
-        <div className="p-5">
-          <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
+        <div className="p-4 sm:p-5">
+          <p className="text-muted-foreground text-xs sm:text-sm mb-3 sm:mb-4 line-clamp-2">
             {house.description}
           </p>
 
-          <div className="flex flex-wrap gap-3 mb-5 text-sm">
-            {house.features.slice(0, 4).map((feature, idx) => (
-              <div key={idx} className="flex items-center gap-1.5 text-muted-foreground">
-                <Check className="w-4 h-4 text-primary" />
+          <div className="flex flex-wrap gap-2 sm:gap-3 mb-4 sm:mb-5 text-xs sm:text-sm">
+            {house.features.slice(0, 3).map((feature, idx) => (
+              <div key={idx} className="flex items-center gap-1 sm:gap-1.5 text-muted-foreground">
+                <Check className="w-3 h-3 sm:w-4 sm:h-4 text-primary" />
                 {feature}
               </div>
             ))}
           </div>
 
-          <div className="flex items-end justify-between flex-wrap gap-4">
-            <div>
-              <span className="text-sm text-muted-foreground">от</span>
-              <span className="text-3xl font-serif font-bold text-foreground ml-2">
-                {house.priceFrom.toLocaleString()}
-              </span>
-              <span className="text-muted-foreground ml-1">р.</span>
-            </div>
-            <Button data-testid={`button-book-house-${house.id}`}>
-              Забронировать
-            </Button>
-          </div>
+          <Button className="w-full sm:w-auto" data-testid={`button-book-house-${house.id}`}>
+            Подробнее
+          </Button>
         </div>
         </Card>
       </motion.div>

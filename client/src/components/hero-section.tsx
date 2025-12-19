@@ -16,7 +16,7 @@ function MarqueeTicker() {
   const duplicatedItems = [...items, ...items, ...items, ...items];
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 bg-black/40 backdrop-blur-sm py-4 overflow-hidden">
+    <div className="absolute bottom-0 left-0 right-0 bg-black/40 backdrop-blur-sm py-3 sm:py-4 overflow-hidden">
       <motion.div
         className="flex whitespace-nowrap gap-12"
         animate={{ x: ["0%", "-50%"] }}
@@ -30,9 +30,9 @@ function MarqueeTicker() {
         }}
       >
         {duplicatedItems.map((item, index) => (
-          <div key={index} className="flex items-center gap-3 text-white/90">
-            <item.icon className="w-5 h-5" />
-            <span className="text-sm font-medium tracking-wide">{item.text}</span>
+          <div key={index} className="flex items-center gap-2 sm:gap-3 text-white/90">
+            <item.icon className="w-4 h-4 sm:w-5 sm:h-5" />
+            <span className="text-xs sm:text-sm font-medium tracking-wide">{item.text}</span>
           </div>
         ))}
       </motion.div>
@@ -65,18 +65,18 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight mb-6"
+          className="font-serif text-2xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight mb-4 sm:mb-6"
         >
           ProGlamp Сосны
           <br />
-          <span className="text-white/90 whitespace-nowrap">загородный отдых в сосновом лесу</span>
+          <span className="text-white/90 sm:whitespace-nowrap text-xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl">загородный отдых в сосновом лесу</span>
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.4 }}
-          className="text-white/80 text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto mb-10 leading-relaxed"
+          className="text-white/80 text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed px-2"
         >
           Природа и комфорт дополняют друг друга. Всего 20 минут от Кирова — и вы в месте, где время замедляется.
         </motion.p>
@@ -85,12 +85,12 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.6 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
+          className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full px-4 sm:px-0"
         >
           <Button
             size="lg"
             onClick={() => scrollToSection("#booking")}
-            className="text-base px-10 py-6 text-lg"
+            className="w-full sm:w-auto text-base px-8 py-5 sm:px-10 sm:py-6"
             data-testid="button-book-hero"
           >
             Забронировать
@@ -99,7 +99,7 @@ export function HeroSection() {
             variant="outline"
             size="lg"
             onClick={() => scrollToSection("#houses")}
-            className="text-base px-10 py-6 text-lg border-white/40 text-white backdrop-blur-sm bg-white/10"
+            className="w-full sm:w-auto text-base px-8 py-5 sm:px-10 sm:py-6 border-white/40 text-white backdrop-blur-sm bg-white/10"
             data-testid="button-view-houses-hero"
           >
             Смотреть дома
@@ -110,7 +110,7 @@ export function HeroSection() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.8 }}
-          className="inline-block mt-10 text-white/70 text-lg tracking-wide"
+          className="inline-block mt-6 sm:mt-10 text-white/70 text-sm sm:text-lg tracking-wide"
           data-testid="text-location-hero"
         >
           Кировская область, 20 минут от Кирова

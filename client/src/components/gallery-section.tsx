@@ -8,18 +8,18 @@ export function GallerySection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="gallery" className="py-20 lg:py-28 bg-background" ref={ref}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="gallery" className="py-12 sm:py-20 lg:py-28 bg-background" ref={ref}>
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-12"
+          className="text-center mb-8 sm:mb-12"
         >
-          <p className="text-primary text-sm tracking-widest uppercase mb-4">
+          <p className="text-primary text-xs sm:text-sm tracking-widest uppercase mb-3 sm:mb-4">
             Фотографии
           </p>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-semibold text-foreground">
+          <h2 className="font-serif text-2xl sm:text-3xl lg:text-5xl font-semibold text-foreground">
             Атмосфера
           </h2>
         </motion.div>
@@ -28,7 +28,7 @@ export function GallerySection() {
           initial={{ opacity: 0 }}
           animate={isInView ? { opacity: 1 } : {}}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3"
         >
           {galleryImages.map((image, index) => (
             <motion.div
