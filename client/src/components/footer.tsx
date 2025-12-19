@@ -24,7 +24,7 @@ export function Footer() {
               <img 
                 src={logoImage} 
                 alt="ProGlamp Сосны" 
-                className="h-12 w-auto object-contain"
+                className="h-16 w-auto object-contain"
               />
             </button>
             <p className="text-muted-foreground text-sm leading-relaxed">

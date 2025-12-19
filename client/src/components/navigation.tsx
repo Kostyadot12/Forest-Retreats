@@ -54,7 +54,9 @@ export function Navigation() {
               <img 
                 src={logoImage} 
                 alt="ProGlamp Сосны" 
-                className="h-10 lg:h-12 w-auto object-contain"
+                className={`h-12 lg:h-14 w-auto object-contain transition-all duration-300 ${
+                  !isScrolled && "brightness-0 invert"
+                }`}
               />
             </button>
 
