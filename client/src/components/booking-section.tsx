@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { MapPin, Clock, Send, Loader2 } from "lucide-react";
+import { MapPin, Clock, Send, Loader2, Phone, Mail } from "lucide-react";
 import { SiVk } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -309,6 +309,32 @@ export function BookingSection() {
                 Контакты
               </h3>
               <div className="space-y-4">
+                <a
+                  href="tel:+79001234567"
+                  className="flex items-center gap-3 text-foreground hover:text-primary transition-colors group"
+                  data-testid="link-contact-phone"
+                >
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <Phone className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="font-medium">+7 (900) 123-45-67</p>
+                    <p className="text-sm text-muted-foreground">Позвонить</p>
+                  </div>
+                </a>
+                <a
+                  href="mailto:info@proglamp-sosny.ru"
+                  className="flex items-center gap-3 text-foreground hover:text-primary transition-colors group"
+                  data-testid="link-contact-email"
+                >
+                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
+                    <Mail className="w-5 h-5 text-primary" />
+                  </div>
+                  <div>
+                    <p className="font-medium">info@proglamp-sosny.ru</p>
+                    <p className="text-sm text-muted-foreground">Написать</p>
+                  </div>
+                </a>
                 <a
                   href="https://vk.com/club234228629"
                   target="_blank"
