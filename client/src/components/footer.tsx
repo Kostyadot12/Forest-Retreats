@@ -1,4 +1,5 @@
 import { Trees, MapPin } from "lucide-react";
+import { SiVk } from "react-icons/si";
 
 export function Footer() {
   const scrollToSection = (href: string) => {
@@ -90,6 +91,18 @@ export function Footer() {
               <li className="flex items-start gap-2 text-sm text-muted-foreground">
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0" />
                 <span>Кировская обл., Юрьянский р-н, пгт. Мурыгино, Фестивальная ул.</span>
+              </li>
+              <li>
+                <a
+                  href="https://vk.com/club234228629"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  data-testid="link-vk"
+                >
+                  <SiVk className="w-4 h-4 text-[#0077FF]" />
+                  <span>Мы ВКонтакте</span>
+                </a>
               </li>
               <li className="text-sm text-muted-foreground mt-4">
                 <p className="font-medium text-foreground mb-1">Условия проживания:</p>
