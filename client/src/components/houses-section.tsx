@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Users, Layers, Maximize, Bath, Flame, ChevronLeft, ChevronRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -11,6 +11,21 @@ import type { HouseData } from "@shared/schema";
 function HouseCard({ house, index }: { house: HouseData; index: number }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [loadedImages, setLoadedImages] = useState<Set<string>>(new Set());
+
+  useEffect(() => {
+    if (isModalOpen) {
+      house.images.forEach((src) => {
+        if (!loadedImages.has(src)) {
+          const img = new Image();
+          img.src = src;
+          img.onload = () => {
+            setLoadedImages((prev) => new Set(prev).add(src));
+          };
+        }
+      });
+    }
+  }, [isModalOpen, house.images, loadedImages]);
 
   const nextImage = () => {
     setCurrentImageIndex((prev) => (prev + 1) % house.images.length);
@@ -110,12 +125,19 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
             </DialogDescription>
           </DialogHeader>
           
-          <div className="relative aspect-[16/9] rounded-lg overflow-hidden mt-4">
+          <div className="relative aspect-[16/9] rounded-lg overflow-hidden mt-4 bg-muted">
             <img
               src={house.images[currentImageIndex]}
               alt={`${house.name} - фото ${currentImageIndex + 1}`}
-              className="w-full h-full object-cover"
+              className={`w-full h-full object-cover transition-opacity duration-300 ${
+                loadedImages.has(house.images[currentImageIndex]) ? "opacity-100" : "opacity-0"
+              }`}
             />
+            {!loadedImages.has(house.images[currentImageIndex]) && (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin" />
+              </div>
+            )}
             {house.images.length > 1 && (
               <>
                 <button
