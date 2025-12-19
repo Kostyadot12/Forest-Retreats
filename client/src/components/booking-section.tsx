@@ -331,10 +331,16 @@ export function BookingSection() {
               <h3 className="font-serif text-xl font-semibold text-foreground mb-4">
                 Расположение
               </h3>
-              <div className="flex items-start gap-3 text-muted-foreground">
+              <a
+                href="https://yandex.ru/maps/-/CLD4EAip"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-start gap-3 text-muted-foreground hover:text-foreground transition-colors"
+                data-testid="link-address-booking"
+              >
                 <MapPin className="w-5 h-5 text-primary mt-0.5 flex-shrink-0" />
                 <p>Кировская обл., Юрьянский р-н, пгт. Мурыгино, Фестивальная ул.</p>
-              </div>
+              </a>
             </Card>
 
             <Card className="p-6">
