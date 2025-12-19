@@ -65,7 +65,7 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
             {house.hasSauna && (
               <div className="bg-white/90 backdrop-blur-sm px-3 py-1.5 rounded-md flex items-center gap-1.5 text-sm font-medium">
                 <Flame className="w-4 h-4 text-orange-500" />
-                Сауна
+                Русская баня
               </div>
             )}
             {house.hasBathTub && (
