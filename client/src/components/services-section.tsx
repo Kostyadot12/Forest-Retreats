@@ -30,13 +30,13 @@ function ServiceImageCarousel({ service }: { service: ServiceData }) {
         </button>
       )}
       
-      <div className="aspect-[4/3] rounded-lg overflow-hidden mx-6 sm:mx-0">
+      <div className="aspect-[4/3] rounded-lg overflow-hidden mx-6 sm:mx-0 relative">
         <img
           src={images[currentIndex]}
           alt={`${service.name} - фото ${currentIndex + 1}`}
           className="w-full h-full object-cover transition-opacity duration-300"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
       </div>
       
       {images.length > 1 && (
