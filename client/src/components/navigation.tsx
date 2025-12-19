@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logoImage from "@assets/2025-12-19_15.58.30_1766149130339.jpg";
+import logoImage from "@assets/2025-12-19_15.58.30-removebg-preview_1766149671232.png";
 
 const navItems = [
   { href: "#concept", label: "О нас" },
