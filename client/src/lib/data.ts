@@ -32,6 +32,14 @@ import smallCabinBathroom from "@assets/IMG_1094_1766132470678.jpg";
 import smallCabinXbox from "@assets/IMG_1095_1766132470678.jpg";
 import smallCabinInterior from "@assets/IMG_20251127_154535_1766132470678.jpg";
 
+import galleryBirdhouse from "@assets/IMG_0981_1766133149465.jpg";
+import galleryTerritory from "@assets/IMG_0975-HDR_1766133149465.jpg";
+import gallerySaunaExt from "@assets/IMG_0949-HDR_1766133149465.jpg";
+import galleryTableSetting from "@assets/IMG_1017_1766133149465.jpg";
+import gallerySaunaInt from "@assets/IMG_1043-HDR_1766133149465.jpg";
+import gallerySaunaHats from "@assets/IMG_1048_1766133149465.jpg";
+import galleryXbox from "@assets/IMG_1095_1766133149465.jpg";
+
 export const housesData: HouseData[] = [
   {
     id: "big-cabin",
@@ -164,10 +172,17 @@ export const cabinImages = { bigCabinExterior, bigCabinInterior, pineForest };
 
 export const galleryImages = [
   { url: aframeLights, alt: "А-фрейм домик с гирляндами" },
+  { url: galleryTerritory, alt: "Территория с гирляндами" },
+  { url: gallerySaunaExt, alt: "Баня снаружи" },
   { url: pineForest, alt: "Сосновый лес" },
   { url: chillZoneBar, alt: "Chill Zone бар" },
+  { url: gallerySaunaInt, alt: "Интерьер бани" },
+  { url: gallerySaunaHats, alt: "Банные шапки" },
+  { url: galleryTableSetting, alt: "Сервировка стола" },
   { url: bigCabinMirror, alt: "Интерьер домика" },
   { url: cabinsNight, alt: "Домики ночью" },
   { url: woodenBear, alt: "Деревянный медведь" },
+  { url: galleryBirdhouse, alt: "Кормушка для птиц" },
+  { url: galleryXbox, alt: "Xbox для развлечений" },
   { url: chillZonePath, alt: "Дорожка к Chill Zone" },
 ];
