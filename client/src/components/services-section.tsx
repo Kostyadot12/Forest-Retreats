@@ -30,10 +30,12 @@ function ServiceImageCarousel({ service }: { service: ServiceData }) {
         </button>
       )}
       
-      <div className="aspect-[4/3] rounded-lg overflow-hidden mx-6 sm:mx-0 relative">
+      <div className="aspect-[4/3] rounded-lg overflow-hidden mx-6 sm:mx-0 relative bg-muted">
         <img
           src={images[currentIndex]}
           alt={`${service.name} - фото ${currentIndex + 1}`}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover transition-opacity duration-300"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent pointer-events-none" />
@@ -105,10 +107,12 @@ export function ServicesSection() {
                 {service.images && service.images.length > 1 ? (
                   <ServiceImageCarousel service={service} />
                 ) : (
-                  <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
+                  <div className="relative aspect-[4/3] rounded-lg overflow-hidden bg-muted">
                     <img
                       src={service.image}
                       alt={service.name}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />

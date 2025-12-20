@@ -53,10 +53,12 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
           onClick={() => setIsModalOpen(true)}
           data-testid={`card-house-${house.id}`}
         >
-        <div className="relative aspect-[4/3] overflow-hidden">
+        <div className="relative aspect-[4/3] overflow-hidden bg-muted">
           <img
             src={house.images[0]}
             alt={house.name}
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
@@ -132,6 +134,8 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
               <img
                 src={house.images[currentImageIndex]}
                 alt={`${house.name} - фото ${currentImageIndex + 1}`}
+                loading="lazy"
+                decoding="async"
                 className={`w-full h-full object-cover transition-opacity duration-300 ${
                   loadedImages.has(house.images[currentImageIndex]) ? "opacity-100" : "opacity-0"
                 }`}

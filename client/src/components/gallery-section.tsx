@@ -1,7 +1,31 @@
 import { motion } from "framer-motion";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { useInView } from "framer-motion";
 import { galleryImages } from "@/lib/data";
+
+function LazyGalleryImage({ src, alt, className }: { src: string; alt: string; className?: string }) {
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  return (
+    <div className="relative w-full h-full">
+      <div 
+        className={`absolute inset-0 bg-muted animate-pulse transition-opacity duration-300 ${
+          isLoaded ? "opacity-0" : "opacity-100"
+        }`}
+      />
+      <img
+        src={src}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        onLoad={() => setIsLoaded(true)}
+        className={`transition-opacity duration-300 ${
+          isLoaded ? "opacity-100" : "opacity-0"
+        } ${className || ""}`}
+      />
+    </div>
+  );
+}
 
 export function GallerySection() {
   const ref = useRef(null);
@@ -41,7 +65,7 @@ export function GallerySection() {
               }`}
               data-testid={`gallery-image-${index}`}
             >
-              <img
+              <LazyGalleryImage
                 src={image.url}
                 alt={image.alt}
                 className="w-full h-full object-cover aspect-square hover:scale-105 transition-transform duration-500"

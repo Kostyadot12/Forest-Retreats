@@ -51,10 +51,12 @@ export function AboutSection() {
             transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
             className="relative"
           >
-            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
+            <div className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-muted">
               <img
-                src={cabinImages.cabin1}
+                src={cabinImages.bigCabinExterior}
                 alt="Уютный домик в лесу"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
             </div>
