@@ -95,8 +95,10 @@ export async function sendBookingNotification(booking: BookingData): Promise<boo
       </div>
     `;
 
+    // Using Resend test sender - can only send to account owner's email
+    // To send to any email, verify your domain at https://resend.com/domains
     const { data, error } = await client.emails.send({
-      from: fromEmail || 'ProGlamp Сосны <onboarding@resend.dev>',
+      from: 'ProGlamp Сосны <onboarding@resend.dev>',
       to: ['sosenka2025@yandex.ru'],
       subject: `Новая заявка от ${booking.name} (${booking.checkIn} - ${booking.checkOut})`,
       html: emailHtml,
