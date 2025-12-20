@@ -33,10 +33,10 @@ async function getCredentials() {
 
 // Get fresh Resend client (don't cache - tokens expire)
 export async function getResendClient() {
-  const { apiKey, fromEmail } = await getCredentials();
+  const credentials = await getCredentials();
   return {
-    client: new Resend(apiKey),
-    fromEmail
+    client: new Resend(credentials.apiKey),
+    fromEmail: credentials.fromEmail
   };
 }
 
