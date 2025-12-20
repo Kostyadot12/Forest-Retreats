@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import logoImage from "@assets/2025-12-19_15.58.30-removebg-preview_1766149671232.png";
 
 const navItems = [
   { href: "#concept", label: "О нас" },
@@ -46,20 +45,6 @@ export function Navigation() {
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-4 h-16 lg:h-20">
-            <button
-              onClick={() => scrollToSection("#hero")}
-              className="flex items-center gap-2 group"
-              data-testid="link-logo"
-            >
-              <img 
-                src={logoImage} 
-                alt="ProGlamp Сосны" 
-                className={`h-12 lg:h-14 w-auto object-contain transition-all duration-300 ${
-                  !isScrolled && "brightness-0 invert"
-                }`}
-              />
-            </button>
-
             <nav className="hidden lg:flex items-center gap-1">
               {navItems.map((item) => (
                 <button

@@ -56,6 +56,12 @@ import gallerySaunaInt from "@assets/IMG_1043-HDR_1766133149465.jpg";
 import gallerySaunaHats from "@assets/IMG_1048_1766133149465.jpg";
 import galleryXbox from "@assets/IMG_1095_1766133149465.jpg";
 
+import galleryChristmasTable from "@assets/2025-12-20_10.30.12_1766222338482.jpg";
+import galleryBanyaSign from "@assets/2025-12-20_10.30.17_1766222338482.jpg";
+import galleryWinterCabin from "@assets/2025-12-20_10.30.19_1766222338482.jpg";
+import galleryChristmasBear from "@assets/2025-12-20_10.30.22_1766222338482.jpg";
+import galleryWelcomeDecor from "@assets/2025-12-20_10.30.25_1766222338482.jpg";
+
 export const housesData: HouseData[] = [
   {
     id: "big-cabin",
@@ -214,17 +220,19 @@ export const heroImage = heroForest;
 export const cabinImages = { bigCabinExterior, bigCabinInterior, pineForest };
 
 export const galleryImages = [
-  { url: aframeLights, alt: "А-фрейм домик с гирляндами" },
+  { url: galleryWinterCabin, alt: "Зимний А-фрейм домик" },
   { url: galleryTerritory, alt: "Территория с гирляндами" },
-  { url: gallerySaunaExt, alt: "Баня снаружи" },
+  { url: galleryChristmasBear, alt: "Новогодний медведь" },
   { url: pineForest, alt: "Сосновый лес" },
-  { url: chillZoneBar, alt: "Chill Zone бар" },
+  { url: galleryWelcomeDecor, alt: "Добро пожаловать в ProGlamp" },
   { url: gallerySaunaInt, alt: "Интерьер бани" },
-  { url: gallerySaunaHats, alt: "Банные шапки" },
-  { url: galleryTableSetting, alt: "Сервировка стола" },
-  { url: bigCabinMirror, alt: "Интерьер домика" },
+  { url: galleryBanyaSign, alt: "Указатель на баню" },
+  { url: galleryChristmasTable, alt: "Праздничная сервировка" },
+  { url: aframeLights, alt: "А-фрейм домик с гирляндами" },
   { url: cabinsNight, alt: "Домики ночью" },
   { url: woodenBear, alt: "Деревянный медведь" },
+  { url: gallerySaunaHats, alt: "Банные шапки" },
+  { url: chillZoneBar, alt: "Chill Zone бар" },
   { url: galleryBirdhouse, alt: "Кормушка для птиц" },
   { url: galleryXbox, alt: "Xbox для развлечений" },
   { url: chillZonePath, alt: "Дорожка к Chill Zone" },
