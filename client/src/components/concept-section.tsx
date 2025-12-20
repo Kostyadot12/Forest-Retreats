@@ -39,7 +39,7 @@ export function ConceptSection() {
   const activeConcept = concepts.find(c => c.id === activeTab);
 
   return (
-    <section id="concept" className="py-12 sm:py-20 lg:py-28 bg-terracotta-textured" ref={ref}>
+    <section id="concept" className="py-12 sm:py-20 lg:py-28 bg-background" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

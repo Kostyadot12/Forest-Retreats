@@ -73,7 +73,7 @@ export function ServicesSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="services" className="py-12 sm:py-20 lg:py-28 bg-card" ref={ref}>
+    <section id="services" className="py-12 sm:py-20 lg:py-28 bg-background" ref={ref}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
