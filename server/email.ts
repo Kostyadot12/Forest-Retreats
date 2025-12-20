@@ -55,10 +55,13 @@ export async function sendBookingNotification(booking: BookingData): Promise<boo
   try {
     const { client, fromEmail } = await getResendClient();
     
-    const houseName = booking.houseId && booking.houseId !== 'any' 
-      ? booking.houseId === 'house-1' ? 'Дом №1 А-фрейм (36м²)'
-      : booking.houseId === 'house-2' ? 'Дом №2 (24м²)'
-      : booking.houseId
+    const houseNames: Record<string, string> = {
+      'big-cabin': 'Дом №1 А-фрейм (36м², 2 этажа, до 4 гостей)',
+      'small-cabin': 'Дом №2 (24м², 1 этаж, до 4 гостей, Xbox)',
+      'any': 'Любой дом',
+    };
+    const houseName = booking.houseId 
+      ? houseNames[booking.houseId] || booking.houseId 
       : 'Любой дом';
 
     const emailHtml = `
