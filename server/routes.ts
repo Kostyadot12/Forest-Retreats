@@ -2,6 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { z } from "zod";
+import { sendBookingNotification } from "./email";
 
 const bookingRequestSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
@@ -45,9 +46,26 @@ export async function registerRoutes(
         houseId: booking.houseId,
       });
 
+      // Send email notification via Resend
+      const emailSent = await sendBookingNotification({
+        name: booking.name,
+        phone: booking.phone,
+        email: booking.email || undefined,
+        checkIn: booking.checkIn,
+        checkOut: booking.checkOut,
+        guests: booking.guests,
+        houseId: booking.houseId || undefined,
+        message: booking.message || undefined,
+      });
+
+      if (!emailSent) {
+        console.warn("Failed to send email notification for booking:", booking.id);
+      }
+
       return res.status(201).json({
         message: "Booking request created successfully",
         id: booking.id,
+        emailSent,
       });
     } catch (error) {
       console.error("Error creating booking:", error);
