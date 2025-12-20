@@ -1,5 +1,6 @@
 import { MapPin } from "lucide-react";
-import logoImage from "@assets/2025-12-19_15.58.30-removebg-preview_1766149671232.png";
+
+const logoImage = "/optimized/2025-12-19_15.58.30-removebg-preview_1766149671232.webp";
 
 export function Footer() {
   const scrollToSection = (href: string) => {

@@ -3,7 +3,8 @@ import { ChevronDown, Trees, Mountain, Sparkles, Heart, Leaf, Star, Phone } from
 import { SiVk, SiTelegram } from "react-icons/si";
 import { Button } from "@/components/ui/button";
 import { heroImage } from "@/lib/data";
-import logoImage from "@assets/2025-12-19_15.58.30-removebg-preview_1766149671232.png";
+
+const logoImage = "/optimized/2025-12-19_15.58.30-removebg-preview_1766149671232.webp";
 
 function MarqueeTicker() {
   const items = [

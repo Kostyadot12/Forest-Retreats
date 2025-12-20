@@ -1,66 +1,67 @@
 import { HouseData, ServiceData, BenefitData } from "@shared/schema";
 
-import heroForest from "@assets/IMG_0927_1766131171454.jpg";
-import saunaFront from "@assets/IMG_0949-HDR_1766131171454.jpg";
-import saunaSide from "@assets/IMG_0958-HDR_1766131171454.jpg";
-import bbqZone from "@assets/IMG_0961_1766131171454.jpg";
+const opt = (name: string) => `/optimized/${name}.webp`;
 
-import saunaExterior from "@assets/IMG_0958-HDR_1766136307377.jpg";
-import saunaRoom from "@assets/IMG_1036_1766136307377.jpg";
-import saunaStove from "@assets/IMG_1038_1766136307377.jpg";
-import saunaRobes from "@assets/IMG_1039_1766136307377.jpg";
-import saunaInterior1 from "@assets/IMG_1040-HDR_1766136307377.jpg";
-import saunaInterior2 from "@assets/IMG_1043-HDR_1766136307377.jpg";
-import saunaHeater from "@assets/IMG_1047_1766136307377.jpg";
-import saunaHats from "@assets/IMG_1048_1766136307377.jpg";
-import saunaDecor from "@assets/IMG_1050_1766136307377.jpg";
-import saunaRobesWall from "@assets/IMG_1051_1766136307377.jpg";
+const heroForest = opt("IMG_0927_1766131171454");
+const saunaFront = opt("IMG_0949-HDR_1766131171454");
+const bbqZone = opt("IMG_0961_1766131171454");
 
-import chillZone1 from "@assets/IMG_0940-HDR_1766136380814.jpg";
-import chillZone2 from "@assets/IMG_0943-HDR_1766136380814.jpg";
-import chillZone3 from "@assets/IMG_1063-HDR_1766136380814.jpg";
-import chillZoneBear from "@assets/IMG_1069_1766136380814.jpg";
+const saunaExterior = opt("IMG_0958-HDR_1766136307377");
+const saunaRoom = opt("IMG_1036_1766136307377");
+const saunaStove = opt("IMG_1038_1766136307377");
+const saunaRobes = opt("IMG_1039_1766136307377");
+const saunaInterior1 = opt("IMG_1040-HDR_1766136307377");
+const saunaInterior2 = opt("IMG_1043-HDR_1766136307377");
+const saunaHeater = opt("IMG_1047_1766136307377");
+const saunaHats = opt("IMG_1048_1766136307377");
+const saunaDecor = opt("IMG_1050_1766136307377");
+const saunaRobesWall = opt("IMG_1051_1766136307377");
 
-import pineForest from "@assets/IMG_0929_1766131755609.jpg";
-import chillZoneBar from "@assets/IMG_0943-HDR_1766131755609.jpg";
-import cabinsNight from "@assets/IMG_1073-HDR_1766131755609.jpg";
-import woodenBear from "@assets/IMG_1069_1766131755609.jpg";
-import chillZonePath from "@assets/IMG_1063-HDR_1766131755609.jpg";
-import aframeLights from "@assets/IMG_1057-HDR_1766131755609.jpg";
+const chillZone1 = opt("IMG_0940-HDR_1766136380814");
+const chillZone2 = opt("IMG_0943-HDR_1766136380814");
+const chillZone3 = opt("IMG_1063-HDR_1766136380814");
+const chillZoneBear = opt("IMG_1069_1766136380814");
 
-import bigCabinExterior from "@assets/IMG_0930_1766132101674.jpg";
-import bigCabinLiving from "@assets/IMG_0989_1766132101674.jpg";
-import bigCabinDining from "@assets/IMG_0993_1766132101674.jpg";
-import bigCabinKitchen from "@assets/IMG_1001_1766132101674.jpg";
-import bigCabinBedroom from "@assets/IMG_1008_1766132101674.jpg";
-import bigCabinMirror from "@assets/IMG_1009_1766132101674.jpg";
-import bigCabinBathroom from "@assets/IMG_1010_1766132101674.jpg";
-import bigCabinBathroomDetails from "@assets/IMG_1013_1766132101674.jpg";
-import bigCabinInterior from "@assets/IMG_1020_1766132101674.jpg";
+const pineForest = opt("IMG_0929_1766131755609");
+const chillZoneBar = opt("IMG_0943-HDR_1766131755609");
+const cabinsNight = opt("IMG_1073-HDR_1766131755609");
+const woodenBear = opt("IMG_1069_1766131755609");
+const chillZonePath = opt("IMG_1063-HDR_1766131755609");
+const aframeLights = opt("IMG_1057-HDR_1766131755609");
 
-import smallCabinExterior from "@assets/IMG_1076-HDR_1766132470678.jpg";
-import smallCabinTerrace from "@assets/IMG_1082-HDR_1766132470678.jpg";
-import smallCabinLiving from "@assets/IMG_1086_1766132470678.jpg";
-import smallCabinBedroom from "@assets/IMG_1089_1766132470678.jpg";
-import smallCabinTable from "@assets/IMG_1091_1766132470678.jpg";
-import smallCabinKitchen from "@assets/IMG_1092_1766132470678.jpg";
-import smallCabinBathroom from "@assets/IMG_1094_1766132470678.jpg";
-import smallCabinXbox from "@assets/IMG_1095_1766132470678.jpg";
-import smallCabinInterior from "@assets/IMG_20251127_154535_1766132470678.jpg";
+const bigCabinExterior = opt("IMG_0930_1766132101674");
+const bigCabinLiving = opt("IMG_0989_1766132101674");
+const bigCabinDining = opt("IMG_0993_1766132101674");
+const bigCabinKitchen = opt("IMG_1001_1766132101674");
+const bigCabinBedroom = opt("IMG_1008_1766132101674");
+const bigCabinMirror = opt("IMG_1009_1766132101674");
+const bigCabinBathroom = opt("IMG_1010_1766132101674");
+const bigCabinBathroomDetails = opt("IMG_1013_1766132101674");
+const bigCabinInterior = opt("IMG_1020_1766132101674");
 
-import galleryBirdhouse from "@assets/IMG_0981_1766133149465.jpg";
-import galleryTerritory from "@assets/IMG_0975-HDR_1766133149465.jpg";
-import gallerySaunaExt from "@assets/IMG_0949-HDR_1766133149465.jpg";
-import galleryTableSetting from "@assets/IMG_1017_1766133149465.jpg";
-import gallerySaunaInt from "@assets/IMG_1043-HDR_1766133149465.jpg";
-import gallerySaunaHats from "@assets/IMG_1048_1766133149465.jpg";
-import galleryXbox from "@assets/IMG_1095_1766133149465.jpg";
+const smallCabinExterior = opt("IMG_1076-HDR_1766132470678");
+const smallCabinTerrace = opt("IMG_1082-HDR_1766132470678");
+const smallCabinLiving = opt("IMG_1086_1766132470678");
+const smallCabinBedroom = opt("IMG_1089_1766132470678");
+const smallCabinTable = opt("IMG_1091_1766132470678");
+const smallCabinKitchen = opt("IMG_1092_1766132470678");
+const smallCabinBathroom = opt("IMG_1094_1766132470678");
+const smallCabinXbox = opt("IMG_1095_1766132470678");
+const smallCabinInterior = opt("IMG_20251127_154535_1766132470678");
 
-import galleryChristmasTable from "@assets/2025-12-20_10.30.12_1766222338482.jpg";
-import galleryBanyaSign from "@assets/2025-12-20_10.30.17_1766222338482.jpg";
-import galleryWinterCabin from "@assets/2025-12-20_10.30.19_1766222338482.jpg";
-import galleryChristmasBear from "@assets/2025-12-20_10.30.22_1766222338482.jpg";
-import galleryWelcomeDecor from "@assets/2025-12-20_10.30.25_1766222338482.jpg";
+const galleryBirdhouse = opt("IMG_0981_1766133149465");
+const galleryTerritory = opt("IMG_0975-HDR_1766133149465");
+const gallerySaunaExt = opt("IMG_0949-HDR_1766133149465");
+const galleryTableSetting = opt("IMG_1017_1766133149465");
+const gallerySaunaInt = opt("IMG_1043-HDR_1766133149465");
+const gallerySaunaHats = opt("IMG_1048_1766133149465");
+const galleryXbox = opt("IMG_1095_1766133149465");
+
+const galleryChristmasTable = opt("2025-12-20_10.30.12_1766222338482");
+const galleryBanyaSign = opt("2025-12-20_10.30.17_1766222338482");
+const galleryWinterCabin = opt("2025-12-20_10.30.19_1766222338482");
+const galleryChristmasBear = opt("2025-12-20_10.30.22_1766222338482");
+const galleryWelcomeDecor = opt("2025-12-20_10.30.25_1766222338482");
 
 export const housesData: HouseData[] = [
   {
