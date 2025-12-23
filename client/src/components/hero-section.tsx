@@ -105,7 +105,12 @@ export function HeroSection() {
         >
           <Button
             size="lg"
-            onClick={() => scrollToSection("#booking")}
+            onClick={() => {
+              if (typeof window !== 'undefined' && (window as any).ym) {
+                (window as any).ym(105945751, 'reachGoal', 'book_button_click');
+              }
+              scrollToSection("#booking");
+            }}
             className="w-full sm:w-auto text-base px-8 py-5 sm:px-10 sm:py-6"
             data-testid="button-book-hero"
           >

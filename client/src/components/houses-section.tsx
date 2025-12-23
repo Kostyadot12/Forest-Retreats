@@ -36,6 +36,9 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
   };
 
   const scrollToBooking = () => {
+    if (typeof window !== 'undefined' && (window as any).ym) {
+      (window as any).ym(105945751, 'reachGoal', 'book_button_click');
+    }
     setIsModalOpen(false);
     document.querySelector("#booking")?.scrollIntoView({ behavior: "smooth" });
   };

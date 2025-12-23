@@ -64,7 +64,12 @@ export function Navigation() {
 
             <div className="flex items-center gap-3">
               <Button
-                onClick={() => scrollToSection("#booking")}
+                onClick={() => {
+                  if (typeof window !== 'undefined' && (window as any).ym) {
+                    (window as any).ym(105945751, 'reachGoal', 'book_button_click');
+                  }
+                  scrollToSection("#booking");
+                }}
                 variant={isScrolled ? "default" : "outline"}
                 className={`hidden md:flex ${
                   !isScrolled && "border-white/50 text-white backdrop-blur-sm bg-white/10"
@@ -110,7 +115,12 @@ export function Navigation() {
                 </button>
               ))}
               <Button
-                onClick={() => scrollToSection("#booking")}
+                onClick={() => {
+                  if (typeof window !== 'undefined' && (window as any).ym) {
+                    (window as any).ym(105945751, 'reachGoal', 'book_button_click');
+                  }
+                  scrollToSection("#booking");
+                }}
                 size="sm"
                 className="mt-3"
                 data-testid="button-book-mobile"
