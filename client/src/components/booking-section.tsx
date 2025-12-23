@@ -62,6 +62,11 @@ export function BookingSection() {
       
       if (!response.ok) throw new Error("Ошибка отправки");
       
+      // Отправка цели в Яндекс Метрику
+      if (typeof window !== 'undefined' && (window as any).ym) {
+        (window as any).ym(105945751, 'reachGoal', 'booking_form');
+      }
+      
       toast({
         title: "Заявка отправлена!",
         description: "Мы свяжемся с вами в ближайшее время.",
