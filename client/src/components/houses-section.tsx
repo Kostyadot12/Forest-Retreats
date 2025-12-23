@@ -102,9 +102,17 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
             ))}
           </div>
 
-          <Button className="w-full sm:w-auto" data-testid={`button-book-house-${house.id}`}>
-            Подробнее
-          </Button>
+          <div className="flex items-center justify-between gap-4">
+            <Button data-testid={`button-book-house-${house.id}`}>
+              Подробнее
+            </Button>
+            <div className="text-right">
+              <p className="text-xl sm:text-2xl font-bold text-foreground" data-testid={`text-price-${house.id}`}>
+                от {house.priceFrom.toLocaleString()} ₽
+              </p>
+              <p className="text-xs text-muted-foreground">за сутки</p>
+            </div>
+          </div>
         </div>
         </Card>
       </motion.div>
