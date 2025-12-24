@@ -40,6 +40,7 @@ function HouseCard({ house, index }: { house: HouseData; index: number }) {
       (window as any).ym(105945751, 'reachGoal', 'book_button_click');
     }
     setIsModalOpen(false);
+    window.history.pushState(null, "", "#booking");
     document.querySelector("#booking")?.scrollIntoView({ behavior: "smooth" });
   };
 

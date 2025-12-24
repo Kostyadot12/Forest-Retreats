@@ -47,6 +47,7 @@ export function HeroSection() {
   const scrollToSection = (href: string) => {
     const element = document.querySelector(href);
     if (element) {
+      window.history.pushState(null, "", href);
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
